@@ -1,239 +1,96 @@
 ---
 name: spider-web
-description: >-
-  Use only when the user explicitly names spider-web (e.g. "$spider-web", "use
-  spider web", "spider-web this") to gather facts when something is checkable,
-  then frame, and then broadly explore a vague idea or task into many
-  materially distinct possibilities before choosing or building. Never start
-  it from generic wording like "help me think of a few directions" or
-  "幫我想幾個方向".
+description: 明確要求使用 spider-web 時，以目標提升、專家方法與跨域探索，將點子展開為實質不同的可能性網絡；完整呈現後才選方向，再銜接 grill-me。
 ---
-# spider-web: gather facts, then frame, expand, and hand off to grill-me
 
-## 0. Explicit invocation only (the lock)
+# spider-web
 
-- Start only when the user explicitly writes spider-web (for example `$spider-web`, "use spider web", or "run spider-web").
-- Wording such as "help me think of a few directions", "let's diverge", or "brainstorm" **must not** start it. You may ask "Want to run this with spider-web?", but you must not start on your own.
-- For simple tasks (shortening a letter, fixing a typo), just do the work. Do not mention spider-web.
-- **Sole exception: re-entry for a branch switch.** If the user has already explicitly started this run, and the interrogation stage hits the §9 branch-switch exit, the user or the agent may call spider-web again — but only in "branch-switch mode", carrying the existing `handoff.md` and `web.md`. Do not open a new topic.
-- If the environment honors `agents/openai.yaml`, its `allow_implicit_invocation: false` is also part of this lock.
+將使用者的第一個解法視為通往成果的一條路，探索還有哪些值得嘗試的路。以 Felix Rieseberg 的速度、高度、深度、跨域四個方向擴大思考，保留本技能原有的廣度優先、完整分支與選定後逐題釐清流程。這是受其方法啟發的自訂技能，並非 Felix 發布的技能。
 
-## 1. Flow overview
+只在使用者明確要求用 spider-web 探索時啟動。詢問本技能是否存在、閱讀、比較或修改它，不等於要求展開點子。
 
-```
-Explicitly invoke spider-web
-  → Stage 0: Gather facts (if the user gave a URL, product, brand, or project name, gather facts first, then frame; skip if nothing is checkable)
-  → Stage 1: Framing interrogation (spider-web itself uses grilling's questioning style, at most 5 questions, about the problem only; do not re-ask confirmed facts already found)
-  → Stage 2: Skeleton web (list everything → group, do not delete; cap 30 nodes)
-  → Stage 3: User circles nodes to expand (cap 5)
-  → Stage 4: Deep expansion (fill 13 columns only for circled nodes)
-  → Stage 5: User chooses a branch → write handoff.md
-  → Stage 6: After writing the handoff document, start grill-me directly and interrogate only the chosen route (spider-web's handoff add-on rules apply at the same time, including one branch-switch exit)
-  → Execute only after the user confirms a shared understanding
-```
+## 起點：對齊成果，不先鎖定解法
 
-- At the end of each stage, tell the user in one sentence which stage you are in and what comes next.
-- Put files for each run in `spider-web-runs/<YYYYMMDD>-<short-title>/` under the working directory. Create the folder and start writing `web.md` as soon as the run begins (Stage 0, or Stage 1 if Stage 0 is skipped). Write Stage 0 facts into the "Facts" section, update the file at every later stage, and write `handoff.md` in Stage 5.
-- Cost caps are in §10. No stage may exceed them.
+從現有脈絡整理原始要求、希望改變的結果、必交成果與真正硬性限制。查得到的事實自行查；只問使用者才能決定的意圖、限制、偏好及取捨，一次一題、附推薦答案。不要重新詢問已明確回答的事。
 
-## 2. Stage 0: Gather facts
+分開不可省略的真實條件與「以前做不到／大家一直這樣做」的未驗證假設。後者可形成探索分支；前者要記在依賴中。探索所需的資料調查、唯讀查核可先做，不因此取得產品實作、付費或外部承諾的授權。
 
-If the user gave a URL, a product, a brand, or a project name, automatically gather facts first, then go to Stage 1 framing. If nothing is checkable, skip this stage and go straight to Stage 1.
+## 四個方向：用不同方法產生不同可能性
 
-Adjust what you collect to the type of topic. Typical items include:
+各方向都要檢視，依任務決定深淺，不要求平均篇幅。不適用時說明理由；不要把四個名稱當作完成探索的證據。
 
-- Page content
-- Pricing and plans
-- Reviews and social numbers
-- Main competitors
-- The page's technical state (is it JS-rendered? Are SEO fields filled in?)
+### 速度 Speed：同樣成果，更少時間
 
-Label every fact **confirmed** or **inferred**, and give a source. Inferred facts must not be used directly as premises. If a page is JS-rendered, verify it from the actual rendered result or a data API; do not treat server-side rendering (SSR) placeholder text as the real state. Lesson: SSR placeholder text saying "out of stock" (「缺貨中」) has been misread as the product actually being out of stock.
+找出在保留功能、品質與驗收條件下縮短時間的機制。需要比較時，寫清楚目前基準、量測範圍與等待時間；少做原本要交付的部分不算變快。
 
-Write the facts gathered in this stage into the "Facts" section of `web.md`, and carry them into `handoff.md` in Stage 5.
+### 高度 Altitude：追到任務背後的目的
 
-## 3. Stage 1: Framing interrogation
+建立與原要求相連的目標階梯：
 
-**Do not load** the grilling skill in this stage. spider-web itself follows grilling's questioning style:
+原本要交付什麼 → 讓誰理解或完成什麼 → 支援什麼決策 → 改變什麼結果。
 
-- Ask only one question at a time, and wait for the user's reply before asking the next.
-- Attach your recommended answer to every question.
-- Look up facts you can find from the environment, files, or tools; do not ask the user for those. Only decisions go to the user.
-- Do not re-ask facts already found in Stage 0 and labeled "confirmed". Ask only what only the user knows (for example budget, cost, or capacity). The limit is still at most 5 questions.
-- Do not start implementing any solution before a shared understanding is confirmed.
+沿階梯逐級探索：除了把原任務做快，是否有不同機制、持續流程或預防方式可以達成同一成果？例如「逐件修正崩潰」可展開為「持續維持穩定」，但後者需要完整問題資料、重現環境、驗證與回饋，不能只換一句更大的提示。
 
-Framing-only rules:
+每提高一層，確認仍能指出輸入、可執行動作及可觀察結果；過於空泛就補出可驗證的中間層。保留使用者指定的必交成果，將替代機制列為選項，不擅自取消原交付。
 
-- **Question count**: at most 5 questions (confirming "Frame OK" does not count). Stop once the four facets below all have answers; you need not use all five. Do not re-ask a facet the user's original wording already answered.
-- **Ask about the problem, not the solution.** Do not propose, compare, or hint at any solution. If the user volunteers a solution, record it as "the user's initial idea" and treat it as an ordinary node in Stage 2, not as a premise.
-- **Four required facets**:
-  1. **The real desired outcome**: climb the "and then?" ladder (below) and find the highest layer that is still deliverable.
-  2. **Hard constraints**: budget, time, regulation, technology, staffing, brand, or other immovable conditions.
-  3. **Out of scope**: directions that are explicitly excluded.
-  4. **How success is judged**: observable metrics or judgment criteria, and who judges.
-- **The "and then?" ladder**:
-  - Start from the user's original wording and keep asking "After this is done, and then?", writing a higher outcome at each step up.
-  - After each step, judge whether it is deliverable: within the hard constraints, can AI plus existing resources, or tools / permissions / data that can reasonably be added, produce a result in a reasonable time? List what needs to be added under "required tools / permissions / environment"; do not step back a layer solely because of that.
-  - At the first layer that is "not doable, or too vague" (for example "help me make a million"), **step back one layer**. That layer is "the real desired outcome".
-  - You draft the ladder and recommend where to stop; the user decides. When you present the ladder to the user, it must be a numbered list (1. 2. 3. …), one layer per line; do not write it as one run-on sentence. After the recommended stopping layer, append "Suggested stop" followed by a one-sentence reason. For example:
-    ```
-    1. Write an explanation page
-    2. Let first-time readers complete the steps on their own
-    3. Cut down on the same questions being asked again  Suggested stop: this layer is still deliverable within the existing constraints; the next layer becomes something too vague, like "make everything better".
-    4. Make everything better
-    ```
-  - For creative topics (a work's style, copy tone, and the like), climbing further has limited value: climb one layer only, or skip the ladder with the user's agreement and record "real desired outcome = the original topic".
-- **Produce a "frame card"**, at most 10 lines:
-  ```
-  Topic (original wording):
-  Real desired outcome (layer N):
-  The layer stepped back from, and why:
-  Hard constraints:
-  Out of scope:
-  Success criteria:
-  User's initial idea (if any, to be used as a node):
-  ```
-- **Gate**: enter Stage 2 only after the user replies "Frame OK" or after their corrections.
+### 深度 Depth：同一目標，做到專業水準
 
-## 4. Stage 2: Skeleton web
+深度可以在範圍不變時發生；增加字數、功能或職稱不等於品質提高。為相關分支規劃以下五種方法，先提出外部判準，再安排會用它評估的工作：
 
-- Expand breadth-first within the frame card. Axes include altitude, depth, range (cross-domain), speed (doing the same work faster, lowest priority), demand, channels, monetization, retention, and lifecycle, plus any other axes the topic needs.
-- **Nouns into verbs (required)**: before expanding, rewrite product nouns in the topic as the job they must do (for example, "homepage" → "make a stranger stop and get curious within five seconds"). Ask "Which industries in the world are best at this?", find at least 3 different industries, borrow one technique from each, and make each a node. You may also ask "If this absolutely had to succeed, which kinds of specialists would you assemble?" to find industries, and include at least one adversarial role (for example a short-seller researcher or a forensic accountant). Borrow that field's actual methods, not an imitation of its tone. Show this verb rewrite at the start of the skeleton web.
-- **Unreasonable goals (optional)**: you may do this once for a group, set the success metric to an extreme value, and ask "If this were definitely achievable, what would be completely different about the approach?", producing new nodes. Do not write extreme goals into the frame card's success criteria, and do not treat them as a promise.
-- **Each node has only three fields**:
+1. **外部評判與回饋。** 指定可量測結果、獨立資料、可重現驗證或合適的獨立審查，以及通過條件、回饋時點與失敗後的調整。不要用同一對話中的自我評分證明成功；另一個模型表示同意也不自動構成證據。
+2. **專家工具與流程。** 調查領域高手會多做什麼，具體連起「原始輸入 → 方法與工具 → 步驟 → 輸出 → 判準」。使用者不必先知道這些方法。角色頭銜與專業口吻不能替代方法；工具或方法尚未查實時標示候選。
+3. **挑戰既有認知。** 列出會影響方向的關鍵假設及其來源，查支持與反對證據，說清楚什麼結果能推翻它。優先使用原始材料，不能把內部共識當已證實因果，也不能只找同意原結論的資料。
+4. **發現新知。** 問既有資料還可能揭露什麼未知訊號、盲點或更早的徵兆，並提出能驗證它的觀察或實驗。清楚區分已知、假說與已驗證發現。
+5. **高難度目標。** 保留原驗收門檻，另設能促使方法改變、可量測或可明確評判的挑戰目標。它是值得測試的假設，不能承諾必達，也不能靠改量測口徑、刪功能或跳過現實條件達標。
 
-  | Field | Content |
-  |---|---|
-  | Name | Short name, 2–5 words |
-  | One-liner | What this node is and how it differs from the others, at most 15 words |
-  | Demand-evidence strength | Strong / medium / weak / none, plus one sentence of basis (for example "has public search volume" or "only a guess") |
+先用足以辨識不同機制的粒度探索五項，不替每個尚未選定的點子提前做完整實驗。對不適用的方法說明原因，不硬湊數字。研究時可取得證據；擬議方法與待做實驗仍要標成計畫。
 
-- Demand evidence may be checked only lightly: at most one quick lookup per node, or use known facts. Do not do deep research.
-- **Stop when**: you reach 30 nodes, or new ideas are only slight variations of existing nodes, whichever comes first. If you stop because of the cap, also list at most 3 "remaining directions" — names only, no numbers, not counted as nodes.
-- **Output order**:
-  1. Full node list: numbered N1, N2…, list all, do not sort.
-  2. Grouping: each group lists its node numbers; do not hide, delete, or merge nodes.
-  3. Mark obviously duplicate nodes, but still keep them.
-- In this stage, **do not recommend and do not rank**.
+### 跨域 Range：從動詞找互補專長
 
-## 5. Stage 3: User circles nodes
+把成品或職稱改寫成「讓誰，在什麼情境下，理解／決定／完成什麼」，再找可協助這些動作的領域，包括組織目前沒有的專長。
 
-- Ask the user to circle the nodes to expand, at most 5; a combination counts as 1. To circle more, they must first drop others.
-- You may offer **one** recommendation with reasons (for example "I'd circle N3, N7, and N12"). The whole web is already visible, so this is not early convergence.
-- The user may ask for one more skeleton round (only 1 round). After it, the total number of nodes still must not exceed 30.
+例如「做簡報」可重述為「讓忙碌的人理解因果並決定資源配置」，再探索資訊設計、敘事、決策分析或動態表達。這些是例子，不是固定名單。
 
-## 6. Stage 4: Deep expansion
+每個引入的領域說明新增的方法、所需輸入與工具、可檢查的結果；也探索跨領域方法的組合。只換角色名稱、仍用相同機制，算既有節點的變體。跨域分析本身不要求建立或派出多個代理。
 
-- Fill all 13 columns only for circled nodes: higher-level outcome, demand evidence, first users, repeatable acquisition channel, product-led growth loop, business model, retention path, expert methods, primary data, external validation, cross-domain techniques, risks, and required tools / permissions / environment.
-- Look up facts, tools, and feasibility yourself, at most 3 queries per node; if you cannot find something, mark it "Unverified" and later put it in the unverified assumptions in handoff.md.
-- **"Not applicable" rules**:
-  - For non-product topics (internal process, personal task, one-off project, and the like) or when a node itself does not apply, you may write `Not applicable: <one-sentence reason>`.
-  - **These 5 columns must not be marked not applicable**: higher-level outcome, expert methods, primary data, external validation, and risks. Every topic must have substantive content in them.
-  - In a product topic, if more than half of the four columns acquisition, growth loop, business model, and retention are marked not applicable, note at the end of the node "this node may not be a product opportunity".
-- **Fill expert methods with the four depth questions**: What would a leading expert in this field do that I have not thought of? What raw, still-undigested material would they start from? What methods and tools would they use? Other than you and me, what can show that the result is right?
-- **Challenge existing beliefs**: If the frame card or the user's wording contains a causal assumption (for example "churn is an onboarding problem"), and primary data can be checked, try to reproduce or overturn it with that data and put the result in the "Primary data" column; if you cannot check it, list it as an unverified assumption.
-- **Unreasonable-goal stress test**: do this at least once for every circled node, as a short section "Approach under an extreme goal".
-- **Real-world completeness**: if a node depends on a real-world mechanism, list the physical preconditions, the people or organizations that must be handed off to, and time lags. Sample data, simulations, fake integrations, or demos may test an interface or an assumption, but if they bypass the product's actual real-world mechanism, you must not say it is "already live".
-- At the end you may recommend a node or a combination, with reasons.
+## 能力與環境：大膽提出，可查驗地說明
 
-## 7. Stage 5: Choose a branch and write the handoff
+對左右方向的重要能力與工具查核現況，附來源與日期，分開「目前有證據支持」「現有條件下待試驗」「依賴未來能力」。不同領域分別判斷；單一案例成功不表示其他領域同樣可靠，過去失敗也不代表永久做不到。
 
-- After the user chooses a branch (one node or a combination) and confirms a shared understanding, write `handoff.md` in the same folder, in this format:
+列出資料、工具、存取權、執行與測試環境，以及尚缺條件。將不可省略的實體前置條件、寄送、設備、人員交接與等待時間畫入流程。樣本資料、模擬或展示不能冒充跨過產品定義中的真實啟用條件。
 
-```markdown
-# Handoff: <short topic name>
-- Date:
-- web.md: <path>
-- Chosen branch: <node numbers and names; list each node if it is a combination>
-- Why it was chosen (the user's wording or confirmation):
+若涉及產品，為相關方向做模型進步情境檢查：模型變強後，哪部分更有價值、哪部分可能被吸收？使用者如何提供目標與脈絡、掌握進度、做決策並取得結果？不要只靠模型暫時缺陷定義長期價值，也不要用未來假設代替目前可交付的證據。這是情境分析，不預測或保證發布日期。
 
-## Facts
-(Copy the Facts section from `web.md`; label each item confirmed or inferred, with a source. Inferred facts must not be used directly as premises. If Stage 0 was skipped, write "none" and give a reason.)
+## 展開網絡：先保留差異，再考慮選擇
 
-## Frame card
-(Paste the Stage 1 frame card as-is)
+沿四個方向及任務相關的需求、取得使用者、營收、留存、生命週期等軸廣度優先展開，包含軸之間的組合。不要預設只生固定幾個點子，也不要因熟悉某方案就先排名、合併或推薦。
 
-## Hard constraints
-- …
+為每個節點配置穩定編號，簡潔記錄以下資訊；共用證據與依賴集中列一次，各節點只補會改變方向判斷的差異。既有產品改善任務的商業與模型情境欄位也依此共用，避免重複表格淹沒不同機制。未知明示，不編造填滿表格：
 
-## 13 columns for the chosen branch
-| Field | Content | Evidence strength (strong / medium / weak / unverified) | Source |
-|---|---|---|---|
-| Higher-level outcome | | | |
-| … (13 rows; if not applicable, give a reason) | | | |
+- 與原始問題的連結、上層成果，以及和其他節點實質不同的機制。
+- 需求或問題證據、關鍵假設、可反證條件與待探索的新知。
+- 原始資料、專家與跨域方法、工具與環境。
+- 原驗收、適用的挑戰目標、外部評判方式與尚待驗證之處。
+- 真實世界前置條件、交接、等待、風險與依賴。
+- 商業任務另列第一批使用者、可重複取得使用者的管道、產品成長循環、商業模式與留存路徑；產品方向另列模型進步時的價值變化。非商業任務不強行套用商業欄位。
+- 證據來源及狀態：已查資料、推論、候選方法、待做驗證或已驗證結果。
 
-## Nearby alternatives (at most 3)
-| Node | One-liner | When to choose it instead |
-|---|---|---|
+每輪檢查未覆蓋的軸、反例與跨域組合；只要還有實質不同的機制，就繼續展開。缺少原始資料會限制查證，不必然限制提出假說；若已能辨識新的合理機制，仍將它列為待驗證節點，交代需要什麼資料及如何反證，不因尚未取證就排除或停在未探索清單。新想法只剩小變體時，可說明本次範圍內的探索已趨飽和。若仍有真正無法展開的部分，說明具體限制；此時可在已展開範圍內給有條件的暫時建議，但不得宣稱完整探索已完成。
 
-## Unverified assumptions
-| # | Assumption | Impact if false | How to verify | Needs a user decision? |
-|---|---|---|---|---|
+先呈現全部已產生節點及關係，再按機制分群；分群保留每個節點編號與查閱路徑，不隱藏、刪除或偷換分支。網絡過大時可另附完整檔案並在主回覆給可查閱索引，不能只保留精選短名單。
 
-## Real-world preconditions
-| Precondition | Handoff needed (person / organization) | Estimated time lag | Can a demo stand in (usually no) |
-|---|---|---|---|
-(If none, write "no physical mechanism" and give a reason)
+完整網絡可見後，才依已知成果與限制推薦有前景的節點或組合，交代取捨、不確定性與探索邊界。推薦若依賴尚未取得的材料或能力，先用條件句說明必要條件，再給推薦；也指出條件不成立時可改走哪個已列分支，或須先補什麼證據。推薦不等於使用者已選定。
 
-## Interrogation status
-- Branch-switch used: no
-- Settled decisions: (update during interrogation)
-- Open decisions:
-```
+## 銜接 grill-me：帶著更好的選項，再問決策
 
-- Contents of `web.md`: the Facts section (from Stage 0, if any), the frame card, the verb rewrite, the full skeleton web, grouping, the circling record, and the deep-expansion content.
+使用者選定分支後，將該方向重寫為下一階段任務：目標與必交成果、關鍵假設、原始材料、方法與工具、環境及實體依賴、原驗收與挑戰目標、外部判準、待決問題。不要把未選分支的每個細節都變成使用者必答題。
 
-## 8. Stage 6: Hand off to grill-me
+接著使用可用的 `grill-me`；在本環境它轉交 `grilling`，依該流程按決策依賴一次問一題、附推薦答案、等待回覆。查得到的事實自行查。釐清後確認共同理解，才開始尚未授權的實作；已明確給過的選擇與授權不重複索取。
 
-- After writing the handoff document, start the `grill-me` skill directly and interrogate only the chosen route, following its text as written, without rewriting or omitting any of its rules. Do not modify the grilling or grill-me files at all.
-- The following are spider-web's **handoff add-on rules**. They apply at the same time as grill-me (they belong to spider-web, not to grill-me; they do not apply when grilling or grill-me is used on its own):
-  1. Read `handoff.md` before starting. Do not re-ask facts the handoff already answered; start from "unverified assumptions" and trade-offs that need a user decision.
-  2. Each time a decision is settled, update the "Interrogation status" in `handoff.md`.
-  3. On every question, check whether the §9 branch-switch exit has been triggered.
-- Execute only after the user confirms a shared understanding. When executing, follow the environment's existing assignment rules (for example, hand programming work to an existing engineering process or designated tool).
+若找不到這兩個入口，就依上述逐題原則銜接並說明，不能宣稱已執行不存在的流程。發現技能缺陷時保留具體症狀與修正建議；只有使用者明確要求修改本技能時才更新，且保留仍有效的研究與決策，不自動改規則並從頭重跑。
 
-## 9. Interrogation exit: return to the web and switch branches
+## 來源
 
-- **Triggers** (any one):
-  - An unverified assumption is shown to be false, and it is a premise the chosen branch depends on;
-  - A hard constraint appears during interrogation that is incompatible with the chosen branch;
-  - The user says the frame card's "real desired outcome" has changed.
-- **Re-entry**: stop grill-me, and have the user or the agent call spider-web again, carrying the existing `handoff.md` and `web.md` into branch-switch mode (the exception in §0).
-- **Branch-switch actions**:
-  1. Explain which premise was overturned and what the evidence is.
-  2. Return to `web.md`, look first at nearby alternatives, then at other already expanded or skeleton nodes; suggest 1 or 2 replacement branches, with a recommendation, for the user to choose. Before proposing them, check each one against the frame card's hard constraints; do not propose nodes already known to be incompatible.
-  3. If a newly chosen node has not been deep-expanded, fill the 13 columns, counting toward the cap of 5 deep-expanded nodes; if the cap is already full, ask the user to drop one already expanded node first.
-  4. Update `handoff.md`: set "Branch-switch used" to "yes", keep a record of the original branch, and rewrite the sections about the chosen branch.
-  5. Start grill-me again directly and interrogate only the newly chosen route; reuse settled decisions that still apply.
-- **Cap**: only one switch per run. If a premise is overturned a second time, stop, report to the user, and suggest reframing from scratch or ending. Do not switch again on your own.
-- If what was overturned is the frame card itself (the outcome or hard constraints changed), that is not a branch switch. Directly suggest that the user explicitly invoke spider-web again, starting from Stage 0.
-
-## 10. Cost caps
-
-| Item | Cap | Notes |
-|---|---|---|
-| Framing interrogation | 5 questions | Stop early once all four facets have answers |
-| Skeleton-web nodes | 30 | Includes the extra round; stop at the cap, and list at most 3 "remaining directions" (names only) |
-| Extra skeleton round | 1 | Only if the user asks |
-| Deep-expanded nodes | 5 | A combination counts as 1; a branch-switch fill also counts |
-| Skeleton demand checks | At most 1 quick lookup per node | Leave deep research for Stage 4 |
-| Deep-expansion research | At most 3 queries per node | Mark "Unverified" if not found |
-| Return-to-web branch switch | 1 | See §9 |
-
-## 11. If you find a defect in the skill: propose only, do not edit it yourself
-
-1. If you find a missing axis, early convergence, or any other defect in the skill, **do not modify any skill file** (including this one, grilling, and grill-me).
-2. Attach a "proposed fix" at the end of that turn's reply: the problem, a minimal fix (as a diff), the scope of impact, and whether a rerun is needed.
-3. Continue this run under the current skill unless the user says to stop.
-4. Edit the skill only after the user explicitly approves the proposal, then say what changed. Whether to rerun from the original prompt is the user's decision; the default is not to rerun.
-5. Do not write project-specific facts into this general-purpose skill; when needed, the user should provide project context before invoking it.
-
-## 12. Bottom line
-
-- Do not start implicitly (except for the §0 branch-switch re-entry).
-- Do not exceed the §10 caps.
-- In the skeleton-web stage, do not rank, merge, or recommend; grouping must not hide or delete nodes.
-- Do not dump a large questionnaire on the user, and do not ask the user to imagine every possibility themselves.
-- Do not ask the user for facts you can look up.
-- Do not describe a demo or simulation as a real-world launch.
-- Do not execute until the user has chosen a branch and confirmed a shared understanding.
+- Felix Rieseberg，Slush 演講 [“Be More Ambitious”](https://www.youtube.com/watch?v=ig6qrUzLd1c)：四方向約 09:33；高度約 10:31；深度約 15:16–20:30（20:15 說明評判機制應先建立）；跨域約 20:30；產品與模型進步約 22:57。
+- Felix 本人文章 [How to Be More Ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)：交叉參考專家方法、原始材料、工具、外部評判與重寫任務；文章內容不當成影片原話。
+- 廣度優先、完整保留分支、商業面向、實體條件與 `grilling` 銜接沿用既有 spider-web；節點紀錄與證據狀態是本技能的操作化設計。2026-12-01 依 Tony 指示強化進入 `grill-me` 前的發想。
