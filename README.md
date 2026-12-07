@@ -1,6 +1,6 @@
 # spider-web
 
-[English](README.md) | [正體中文](README.zh-TW.md)
+[English](README.md) | [Traditional Chinese](README.zh-TW.md)
 
 ## What it does
 
@@ -14,20 +14,20 @@ Start by aligning on the original request, desired outcome, required deliverable
 
 Examine all four directions, adapting the depth to the task and explaining any that do not apply:
 
-- **Speed (速度):** achieve the same outcome in less time while preserving functionality, quality, and acceptance conditions. Make baselines, measurement scope, and waiting time clear when comparing approaches.
-- **Altitude (高度):** trace the goal ladder from deliverable to what someone understands or accomplishes, the decision it supports, and the outcome it changes. Explore alternative mechanisms, ongoing processes, or prevention, while preserving required deliverables and identifiable inputs, actions, and observable results.
-- **Depth (深度):** improve professional quality at the same scope through the five methods below. More words, features, or impressive job titles do not establish quality.
-- **Range (跨域):** restate nouns and roles as what someone needs to understand, decide, or accomplish in context; find complementary disciplines and combinations. Identify each discipline's added method, inputs, tools, and checkable result. This does not require multiple agents.
+- **Speed:** achieve the same outcome in less time while preserving functionality, quality, and acceptance conditions. Make baselines, measurement scope, and waiting time clear when comparing approaches.
+- **Altitude:** trace the goal ladder from deliverable to what someone understands or accomplishes, the decision it supports, and the outcome it changes. Explore alternative mechanisms, ongoing processes, or prevention, while preserving required deliverables and identifiable inputs, actions, and observable results.
+- **Depth:** improve professional quality at the same scope through the five methods below. More words, features, or impressive job titles do not establish quality.
+- **Range:** restate nouns and roles as what someone needs to understand, decide, or accomplish in context; find complementary disciplines and combinations. Identify each discipline's added method, inputs, tools, and checkable result. This does not require multiple agents.
 
 ### The five depth methods
 
 Establish external criteria before planning the work that will use them:
 
-1. **External evaluation and feedback (外部評判與回饋):** specify measurable outcomes, independent data, reproducible validation or suitable independent review, pass conditions, feedback timing, and adjustments after failure. Self-scoring or another model's agreement is not sufficient evidence.
-2. **Expert tools and workflows (專家工具與流程):** investigate what domain experts do, connecting raw input → methods and tools → steps → output → criteria. Label unverified methods and tools as candidates; professional tone does not substitute for a method.
-3. **Challenge existing beliefs (挑戰既有認知):** identify consequential assumptions and their sources, examine supporting and opposing evidence, and state what could refute them. Prefer primary materials; internal agreement is not proof of causation.
-4. **Discover new knowledge (發現新知):** look for unknown signals, blind spots, or earlier indicators in existing data, and propose observations or experiments to test them. Distinguish known information, hypotheses, and validated findings.
-5. **Difficult goals (高難度目標):** retain original acceptance thresholds and add a measurable or clearly assessable challenge that could change the method. Treat it as a hypothesis worth testing, not a guarantee; do not redefine measurements, remove features, or skip real conditions to meet it.
+1. **External evaluation and feedback:** specify measurable outcomes, independent data, reproducible validation or suitable independent review, pass conditions, feedback timing, and adjustments after failure. Self-scoring or another model's agreement is not sufficient evidence.
+2. **Expert tools and workflows:** investigate what domain experts do, connecting raw input → methods and tools → steps → output → criteria. Label unverified methods and tools as candidates; professional tone does not substitute for a method.
+3. **Challenge existing beliefs:** identify consequential assumptions and their sources, examine supporting and opposing evidence, and state what could refute them. Prefer primary materials; internal agreement is not proof of causation.
+4. **Discover new knowledge:** look for unknown signals, blind spots, or earlier indicators in existing data, and propose observations or experiments to test them. Distinguish known information, hypotheses, and validated findings.
+5. **Difficult goals:** retain original acceptance thresholds and add a measurable or clearly assessable challenge that could change the method. Treat it as a hypothesis worth testing, not a guarantee; do not redefine measurements, remove features, or skip real conditions to meet it.
 
 Explore these methods at enough detail to distinguish mechanisms, explain inapplicable methods, and label proposed experiments as plans. Full experiments for every unchosen idea are not required.
 
