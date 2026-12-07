@@ -2,63 +2,69 @@
 
 [English](README.md) | [正體中文](README.zh-TW.md)
 
-## 出處
-
-spider-web 的核心概念取自 Felix Rieseberg 的文章〈[How to be more ambitious: A tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)〉（發表於 2026 年 10 月 13 日）：文中的四種企圖心（Speed、Altitude、Depth、Range）、「目標之後的目標」、不合理目標、外部驗證、加深任務的四個問題、組隊與對抗角色（借做法、不扮角色），以及用原始資料挑戰既有認知。把名詞換成動詞（原文為 replace the nouns with verbs）是該文引用自 Tom Kelley 與 Jonathan Littman《The Art of Innovation》的技巧。七個階段（含階段 0：蒐集事實；這是本 skill 自己加的，不是來自該文）、節點上限與交接流程是本 skill 自己加的設計，不是原作者的方法，也不代表原作者的說法；沒有暗示 Felix Rieseberg 背書。
-
 ## 用途
 
-spider-web 是一個只能被明確呼叫的探索 skill。它先蒐集可查的事實（階段 0；若無可查對象則跳過），再把題目框對，然後把模糊的點子、任務或產品概念展開成一張「實質不同的可能性」網，讓使用者在選方向、動手之前看見整個可能性空間。它不是用來產出短清單的工具。使用者選定分枝後，會啟動 `grill-me`，只拷問選定路線；確認共識後，才可以執行。
+spider-web 在使用者選定方向前，將點子展開為實質不同的可能性網絡。只在使用者明確要求以 spider-web 探索時啟動，例如 `$spider-web`。閱讀、比較或修改技能不等於要求展開探索。
 
-本儲存庫提供同一個 skill 的兩個語言版本。兩者的技能名稱都是 `spider-web`，指令都是 `$spider-web`。只能安裝其中一個，不能同時安裝。
+[現行主入口](skills/spider-web/SKILL.md)的內容是**繁體中文**。[繁中相容入口](skills/spider-web-zh/SKILL.md)與主入口內容逐位元一致，保留既有安裝路徑。兩者技能名稱皆為 `spider-web`，只能擇一安裝。英文 README 不代表技能內容為英文，本 repo 未提供英文技能翻譯。
 
-- `skills/spider-web/`：英文
-- `skills/spider-web-zh/`：繁體中文（資料夾名稱可以維持 `spider-web-zh`，技能名稱仍是 `spider-web`）
+## 探索方式
 
-**必須搭配 `grill-me` 與 `grilling` skill 使用。** 本套件不包含這兩者。`grill-me` 是啟動 `grilling` skill 的薄包裝，因此兩者都要安裝。階段 1 由本 skill 自己照 `grilling` 的問法進行（不載入該 skill）；階段 6 在寫完交接檔後直接啟動 `grill-me`，只拷問選定路線，並同時套用本 skill 的交接附加規則（含一次換枝出口）。請在同一套 agent 環境裡另行安裝名稱為 `grill-me` 與 `grilling` 的 skill。可參考 [Matt Pocock 的 skills 儲存庫](https://github.com/mattpocock/skills)（[grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)、[grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)）。
+先對齊原始要求、希望改變的結果、必交成果與真正硬性限制。查得到的事實自行調查；只問現有脈絡無法取得、須由使用者決定的事項，一次一題並附推薦答案。未驗證假設與不可省略的條件分開記錄。
 
-安裝本 skill 的 agent 請依 [AGENTS.md](AGENTS.md) 處理依賴與驗證。
+四個方向都要檢視，依任務決定深淺，不適用時說明理由：
 
-## 七個階段
+- **速度 Speed：**保留功能、品質與驗收條件，以更少時間達成同樣成果。比較時交代目前基準、量測範圍與等待時間。
+- **高度 Altitude：**沿「交付什麼 → 讓誰理解或完成什麼 → 支援什麼決策 → 改變什麼結果」追到任務背後的目的。探索替代機制、持續流程或預防方式，保留必交成果，並能指出輸入、動作與可觀察結果。
+- **深度 Depth：**透過以下五種方法，在相同範圍內提升專業品質；增加字數、功能或職稱不等於品質提高。
+- **跨域 Range：**將成品或職稱改寫成「讓誰在什麼情境下理解、決定或完成什麼」，尋找互補專長及組合。交代各領域新增的方法、輸入、工具與可檢查結果；跨域分析本身不要求多代理。
 
-以下流程取自 skill 的 `SKILL.md`，未另行改寫。繁中版：
+### 深度五方法
 
-```
-明確呼叫 spider-web
-  → 階段 0：蒐集事實（若使用者提供網址、產品、品牌或專案名稱，先自動蒐集再定框；沒有可查的就跳過）
-  → 階段 1：定框拷問（spider-web 自己照 grilling 的問法跑，最多 5 題，只問題目；已查到的已確認事實不再問）
-  → 階段 2：骨架網（全部列出 → 分群，不刪；上限 30 個節點）
-  → 階段 3：使用者圈選要深挖的節點（上限 5 個）
-  → 階段 4：深展開（只對圈選節點填 13 欄）
-  → 階段 5：使用者選定分枝 → 產出 handoff.md
-  → 階段 6：寫完交接檔後直接啟動 grill-me，只拷問選定路線（spider-web 的交接附加規則同時生效，含一次換枝出口）
-  → 使用者確認共識後才執行
-```
+先提出外部判準，再安排會用它評估的工作：
 
-每個階段結束時，agent 會用一句話說明現在在哪個階段、下一步是什麼。每次執行的檔案放在工作區的 `spider-web-runs/<YYYYMMDD>-<短題目>/`（兩個語言版本都用同一條規則）。一進入流程（階段 0；若跳過則階段 1）就建立資料夾並開始寫 `web.md`，階段 0 的事實寫入「事實」區，之後每個階段都更新它；階段 5 再寫 `handoff.md`。
+1. **外部評判與回饋：**指定可量測結果、獨立資料、可重現驗證或合適的獨立審查，並交代通過條件、回饋時點與失敗後調整。同一對話自評或另一模型同意不自動構成證據。
+2. **專家工具與流程：**調查領域高手會多做什麼，連起「原始輸入 → 方法與工具 → 步驟 → 輸出 → 判準」。未查實的方法與工具標示候選；專業口吻不能替代方法。
+3. **挑戰既有認知：**列出影響方向的關鍵假設及來源，查支持與反對證據，說清楚可推翻它的結果。優先使用原始材料，內部共識不等於已證實因果。
+4. **發現新知：**尋找資料中的未知訊號、盲點或更早徵兆，提出可驗證的觀察或實驗。區分已知、假說與已驗證發現。
+5. **高難度目標：**保留原驗收門檻，另設促使方法改變、可量測或明確評判的挑戰目標。它是值得測試的假設，不保證必達，也不能靠改量測口徑、刪功能或跳過現實條件達標。
 
-## 安裝
+探索粒度以足以區分機制為準，不適用的方法說明原因，擬議實驗標成計畫；不替每個未選點子提前做完整實驗。
 
-1. 先在同一個 agent 環境安裝 `grill-me` 與 `grilling` skill（資料夾或技能名稱需分別為 `grill-me`、`grilling`）。細節見 [AGENTS.md](AGENTS.md)。
-2. 把 `skills/spider-web` 或 `skills/spider-web-zh` 其中一個複製到該 agent 的 skills 目錄。若 loader 依資料夾名稱識別 skill，請把安裝後的資料夾命名為 `spider-web`。根目錄必須有 `SKILL.md`。不要兩個都裝。
-3. 若環境會讀取 `agents/openai.yaml`，其中的 `allow_implicit_invocation: false` 會關閉隱式呼叫。即使環境不讀這個檔，skill 的 frontmatter 與內文仍規定：只有使用者明確寫出 `$spider-web` 才啟動。
+### 完整網絡與可回頭的分支
 
-不同 agent 的 skills 目錄位置不同，請依你使用的 agent 文件來安裝，不要假設特定機器或帳號路徑。
+沿四方向、任務相關軸與其組合廣度優先展開。保留穩定節點編號，記錄實質差異、假設、證據狀態、方法、驗收、風險與依賴；共用證據與依賴集中記錄。商業面向與模型進步情境依任務適用性處理。重要能力主張查核現況並附來源與日期，將實體前置條件、交接與等待時間納入。
 
-啟動方式範例（兩個語言版本的指令都是 `$spider-web`）：
+缺資料會限制查證，不必然限制探索：合理的新機制仍可列為**待驗證假說**，交代所缺證據與如何反證，不得把假說當事實。只要還有實質不同機制就繼續展開；說明探索趨飽和或具體限制。探索不完整時只能給有條件的暫時建議，不得宣稱完整探索完成。
+
+先呈現全部已產生節點與關係，再分群或推薦。每個分支都保留編號與查閱路徑，讓使用者可回頭。網絡過大時可提供完整檔案與可查閱索引，不能只留下精選短清單。完整網絡可見後才推薦，交代取捨與不確定性；推薦不等於使用者已選定。現行核心沒有固定階段、節點數、每圈點數或表格欄數配額。
+
+## 選定、grilling 與授權邊界
+
+使用者選定分支後，重寫下一階段任務：目標與必交成果、關鍵假設、原始材料、方法與工具、環境及實體依賴、原驗收與挑戰目標、外部判準、待決問題。使用可用的 `grill-me`；正式來源所述環境由它轉交 `grilling`，依決策依賴一次問一題、附推薦答案並等待回覆。查得到的事實自行查，不把所有未選分支細節變成必答題。
+
+若兩個入口皆不可用，說明狀況並依上述逐題原則銜接，不宣稱已執行不存在的技能。釐清後確認共同理解，才開始尚未授權的實作；已明確給過的選擇與授權不重複索取。
+
+**探索不等於執行授權。** 資料調查與唯讀查核不授予產品實作、付費、外部承諾或不可逆動作的權限。外部或不可逆動作若尚未取得授權，仍需另行授權。
+
+## 安裝與呼叫
+
+依 [AGENTS.md](AGENTS.md)，將 `skills/spider-web/`（主入口）或 `skills/spider-web-zh/`（內容相同的相容入口）其中一個複製到 agent 的 skills 目錄，不要同時安裝。若 loader 依資料夾名稱識別，安裝後命名為 `spider-web`；根目錄須有 `SKILL.md`。實際 skills 目錄位置依 agent 環境決定。
+
+為使用預期銜接流程，於同一環境安裝相依技能 `grill-me` 與 `grilling`，本套件未包含它們。保留既有上游參考：[Matt Pocock 的 skills 儲存庫](https://github.com/mattpocock/skills)、[grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) 與 [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)。保留其原文，已安裝的相依技能不覆寫。
+
+兩個入口的 `agents/openai.yaml` 都保留 `allow_implicit_invocation: false`。即使環境不讀這項 metadata，核心仍要求明確請求使用 spider-web；一般的發想請求不會啟動。
 
 ```text
 $spider-web 我想做……先展開可能性，不要執行。
 ```
 
-或在安裝英文版時：
+## 來源與歸屬
 
-```text
-$spider-web I want to… first expand the possibilities, don't execute.
-```
+這是受 Felix Rieseberg 方法啟發的自訂技能，並非 Felix 發布或背書的技能。核心引用他的 Slush 演講 [“Be More Ambitious”](https://www.youtube.com/watch?v=ig6qrUzLd1c)：四方向約 09:33、高度約 10:31、深度約 15:16–20:30（20:15 說明先建立評判機制）、跨域約 20:30、產品與模型進步約 22:57。文章 [How to Be More Ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) 用於交叉參考專家方法、原始材料、工具、外部評判與重寫任務；不將文章內容當成影片原話。
 
-只寫「幫我想幾個方向」這類說法不會啟動本 skill。
+廣度優先、完整保留分支、商業面向、實體條件與 `grilling` 銜接沿用既有 spider-web；節點紀錄與證據狀態是本技能的操作化設計。核心記載於 2026-12-01 依 Tony 指示強化進入 `grill-me` 前的發想。
 
-## 授權
+## 授權條款
 
-本專案以 MIT License 授權，詳見 [LICENSE](LICENSE)。
+本專案採 MIT License，詳見 [LICENSE](LICENSE)。

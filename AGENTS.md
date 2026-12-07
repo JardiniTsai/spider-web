@@ -1,31 +1,31 @@
 # AGENTS.md
 
-This file is for AI agents installing the `spider-web` skill. This repository ships two language versions of the same skill. Both use the frontmatter name `spider-web` and the command `$spider-web`. Install exactly one; they cannot be installed at the same time.
+This file guides agents installing `spider-web`. The current source of truth is `skills/spider-web/SKILL.md`, written in Traditional Chinese. `skills/spider-web-zh/SKILL.md` is a byte-identical Traditional Chinese compatibility entry preserving the existing path. The English README describes the skill; it is not an English skill translation.
 
-- `skills/spider-web/` — English
-- `skills/spider-web-zh/` — Traditional Chinese (the folder name in this repository may stay `spider-web-zh`)
+Install exactly one entry, never both: both use the frontmatter name `spider-web` and invocation `$spider-web`. Copy the chosen folder into the agent's skills directory. If the loader uses the folder name, name the installed folder `spider-web`. Its root must contain `SKILL.md`.
 
-Copy exactly one chosen folder into the agent's skills directory. If the loader uses the folder name, name the installed folder `spider-web`. The installed folder must have `SKILL.md` at its root.
+## Invocation and current behavior
+
+Invoke only when the user explicitly requests exploration with spider-web, for example `$spider-web`. Reading, comparing, or editing it is not an exploration request. Preserve `allow_implicit_invocation: false` in both `agents/openai.yaml` files.
+
+The core aligns outcomes and constraints, then explores Speed (速度), Altitude (高度), Depth (深度), and Range (跨域). Depth uses external evaluation and feedback (外部評判與回饋), expert tools and workflows (專家工具與流程), challenging existing beliefs (挑戰既有認知), discovering new knowledge (發現新知), and difficult goals (高難度目標), with external criteria established before the work that uses them. Follow the core's definitions and the [README](README.md); do not impose the obsolete fixed stages, node counts, per-round quotas, or table columns.
+
+Present the complete generated network before recommendation or selection, preserving all branch identifiers and lookup paths. Missing data can still permit hypotheses awaiting validation (待驗證假說); label them and their evidence needs, never as facts. Disclose exploration limits. After the user chooses a branch, rewrite that direction as the next task and hand off to `grill-me` / `grilling`, one question at a time with a recommended answer, waiting for the reply. Research checkable facts rather than asking the user.
+
+Exploration is not execution authorization. Research and read-only checks do not authorize implementation, spending, external commitments, or irreversible actions. External or irreversible actions require separate authorization when not already given. Confirm shared understanding before unauthorized implementation; do not re-request explicit choices or authorization already given.
 
 ## Install companions
 
-Whichever language version you install, also install `grill-me` and `grilling` from [mattpocock/skills](https://github.com/mattpocock/skills). The skill runs seven stages (0–6). Stage 0 gathers facts when something is checkable and does not use those companion skills. Stage 1 follows `grilling`'s questioning style without loading that skill; stage 6 starts `grill-me` (which starts `grilling`) and interrogates only the chosen route.
+Install `grill-me` and `grilling` in the same environment for the intended handoff. They are not bundled. The source environment uses `grill-me` to start `grilling`; the repository's existing upstream references are:
 
-Install them from:
-
+- [mattpocock/skills](https://github.com/mattpocock/skills)
 - [`skills/productivity/grill-me/`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)
 - [`skills/productivity/grilling/`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)
 
-Copy those folders byte-for-byte into the agent's skills directory, keeping the folder names `grill-me` and `grilling`. Do not rewrite, summarize, or edit their contents. Pinning or recording the upstream commit is optional.
+Copy companion folders byte-for-byte, preserving the names `grill-me` and `grilling`. Do not rewrite, summarize, or edit their contents or history. If already installed, leave them in place; do not overwrite them. Recording the upstream commit is optional.
 
-If a skill with that name is already installed, leave it in place. Do not overwrite it.
+If neither entry is available at runtime, disclose that and follow the core's one-question-at-a-time handoff principles. Do not claim to have run an unavailable skill.
 
-## Verify
+## Verify installation
 
-After installing, confirm that every skill you intended to install is discoverable by the agent's skill loader:
-
-- `spider-web` (exactly one language version)
-- `grill-me`
-- `grilling`
-
-Each should be a folder in the skills directory with a `SKILL.md` whose frontmatter has a valid matching `name`. Report which were newly installed and which were already present.
+Confirm the loader discovers exactly one `spider-web` entry and the intended companions `grill-me` and `grilling`. Each intended skill must have `SKILL.md` at its root with a valid matching frontmatter name. Report which were newly installed, already present, or unavailable. Updating this GitHub repository does not update or reload every user's installed environment.

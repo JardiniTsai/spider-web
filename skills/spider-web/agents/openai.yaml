@@ -1,2 +1,11 @@
+# Traditional Chinese main entry: skills/spider-web/SKILL.md.
+# Both SKILL.md files are byte-identical; install exactly one.
+# An English README does not mean an English skill.
+# Depth: 外部評判與回饋、專家工具與流程、挑戰既有認知、發現新知、高難度目標。
+# Definitions and handoff fallback: see SKILL.md; installation: ../../../AGENTS.md.
+interface:
+  display_name: "spider-web（繁體中文主入口）"
+  short_description: "以速度、高度、深度、跨域展開完整網絡，選定後銜接 grilling"
+  default_prompt: "請用 $spider-web 依速度、高度、深度、跨域探索，按核心五種深度方法建立完整網絡並保留分支；缺資料時標示待驗證假說，選定後銜接 grill-me / grilling。探索不等於執行授權，尚未授權的外部或不可逆動作仍需另行授權。"
 policy:
   allow_implicit_invocation: false
