@@ -10,9 +10,15 @@ Invoke only when the user explicitly requests exploration with spider-web, for e
 
 The core aligns outcomes and constraints, then explores Speed (速度), Altitude (高度), Depth (深度), and Range (跨域). Depth uses external evaluation and feedback (外部評判與回饋), expert tools and workflows (專家工具與流程), challenging existing beliefs (挑戰既有認知), discovering new knowledge (發現新知), and difficult goals (高難度目標), with external criteria established before the work that uses them. Follow the core's definitions and the [README](README.md); do not impose the obsolete fixed stages, node counts, per-round quotas, or table columns.
 
-Present the complete generated network before recommendation or selection, preserving all branch identifiers and lookup paths. Missing data can still permit hypotheses awaiting validation (待驗證假說); label them and their evidence needs, never as facts. Disclose exploration limits. After the user chooses a branch, rewrite that direction as the next task and hand off to `grill-me` / `grilling`, one question at a time with a recommended answer, waiting for the reply. Research checkable facts rather than asking the user.
+Present the complete generated network before recommendation or selection, preserving all branch identifiers and lookup paths. Missing data can still permit hypotheses awaiting validation (待驗證假說); label them and their evidence needs, never as facts. Disclose exploration limits.
 
-Exploration is not execution authorization. Research and read-only checks do not authorize implementation, spending, external commitments, or irreversible actions. External or irreversible actions require separate authorization when not already given. Confirm shared understanding before unauthorized implementation; do not re-request explicit choices or authorization already given.
+After the user chooses a branch, check whether it defines an executable approach, specification, or architecture. If it is still a high-level strategy, such as a market, audience, or broad direction, ask in the same turn whether to expand that branch one more level or go straight to `grill-me`. Include a recommendation and the reason for it. If the user chooses to expand, keep the chosen direction and hard constraints fixed and present the next level for selection.
+
+When the user proceeds to grilling, rewrite the chosen direction as the next task and hand off to `grill-me` / `grilling`. Ask one question at a time with a recommended answer and wait for the reply. Cover both logistics (budget, timeline, channels, and tracking) and the solution itself (concrete approach, core angle, design decisions, and deliverable specifications). Research checkable facts yourself.
+
+After grilling, always deliver a complete, directly reviewable final draft of the plan, proposal, or specification and pause for review. Start implementation or delegation that still needs authorization only after the user has reviewed the full draft and explicitly confirmed. Carry forward choices and authorization already given.
+
+Exploration is not execution authorization. Research and read-only checks do not authorize implementation, spending, external commitments, or irreversible actions. External or irreversible actions require separate authorization when not already given.
 
 ## Install companions
 

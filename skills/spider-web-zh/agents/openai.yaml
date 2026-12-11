@@ -6,6 +6,6 @@
 interface:
   display_name: "spider-web（繁體中文相容入口）"
   short_description: "以速度、高度、深度、跨域展開完整網絡，選定後銜接 grilling"
-  default_prompt: "請用 $spider-web 依速度、高度、深度、跨域探索，按核心五種深度方法建立完整網絡並保留分支；缺資料時標示待驗證假說，選定後銜接 grill-me / grilling。探索不等於執行授權，尚未授權的外部或不可逆動作仍需另行授權。"
+  default_prompt: "請用 $spider-web 依四個方向與五種深度方法探索，呈現完整網絡、保留分支並標示待驗證假說。使用者選定分支後，先檢查其顆粒度。若仍是高層策略，尚未形成可執行的具體做法、規格或架構，就在同一回合附推薦與理由，詢問要將該分支再展開一層，還是直接進入 grill-me / grilling。逐題對齊後勤與方案內容。完成後先交完整定稿並停下供審閱，待使用者看過並明確確認後，才開始尚未授權的實作或派工。外部或不可逆動作仍需已有或另行取得的授權。"
 policy:
   allow_implicit_invocation: false
