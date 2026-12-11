@@ -41,9 +41,13 @@ Show all generated nodes and their relationships before grouping or recommending
 
 ## Selection, grilling, and authorization
 
-After the user selects a branch, rewrite it as the next task: goal and deliverables, assumptions, raw materials, methods and tools, environment and physical dependencies, original acceptance and challenge goals, external criteria, and unresolved decisions. Use the available `grill-me`, which hands off to `grilling` in the source environment: ask one question at a time in decision-dependency order, include a recommended answer, and wait. Investigate checkable facts yourself; do not require answers about every unchosen branch.
+After the user selects a branch, check how concrete it is. If it still defines a high-level strategy, such as a market, audience, or broad direction, ask in the same turn whether to explore one more level of concrete approaches or go straight to `grill-me`. Include a recommendation and the reason for it. If the user chooses further exploration, hold the chosen direction and hard constraints fixed, then present the next level of the network for selection.
 
-If neither entry is available, disclose that and follow the same one-question-at-a-time principles without claiming to have run an unavailable skill. Confirm shared understanding before implementation that has not yet been authorized, without asking again for choices or authorization already given.
+When the user proceeds to grilling, rewrite the branch as the next task, covering the goal and deliverables, assumptions, raw materials, methods and tools, environment and physical dependencies, original acceptance and challenge goals, external criteria, and unresolved decisions. Use the available `grill-me`, which hands off to `grilling` in the source environment. Ask one question at a time in decision-dependency order, include a recommended answer, and wait. Cover both logistics (budget, timeline, channels, and tracking) and the solution itself (concrete approach, core angle, design decisions, and deliverable specifications). Investigate checkable facts yourself and keep questions focused on the chosen branch.
+
+If neither entry is available, disclose that and follow the same one-question-at-a-time principles without claiming to have run an unavailable skill.
+
+Once grilling is complete, give the user a complete final draft of the plan, proposal, or specification and pause for review. For implementation or delegation that still needs authorization, request approval after the user has reviewed the full draft and proceed only once they explicitly confirm. Carry forward choices and authorization already given.
 
 **Exploration is not execution authorization.** Research and read-only checks do not grant permission for product implementation, spending, external commitments, or irreversible actions. External or irreversible actions require separate authorization when it has not already been given.
 
