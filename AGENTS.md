@@ -4,6 +4,8 @@ This file guides agents installing `spider-web`. The current source of truth is 
 
 Install exactly one entry, never both: both use the frontmatter name `spider-web` and invocation `$spider-web`. Copy the chosen folder into the agent's skills directory. If the loader uses the folder name, name the installed folder `spider-web`. Its root must contain `SKILL.md`.
 
+The repository root contains `VERSION`, a plain-text version file. For every release, update `VERSION` and the version numbers in `skills/spider-web/SKILL.md` and `skills/spider-web-zh/SKILL.md` together so all three match.
+
 ## Invocation and current behavior
 
 Invoke only when the user explicitly requests exploration with spider-web, for example `$spider-web`. Reading, comparing, or editing it is not an exploration request. Preserve `allow_implicit_invocation: false` in both `agents/openai.yaml` files.

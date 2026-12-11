@@ -2,6 +2,13 @@
 
 [English](README.md) | [Traditional Chinese](README.zh-TW.md)
 
+## Version
+
+The current version is `1.1.0`. Before starting a new task, spider-web checks the upstream version in read-only, non-blocking mode. If a newer version is available, it asks you before updating. If offline or missing permission to fetch the version, it silently skips the check.
+
+- If you cloned the repository, run `git pull` from the clone.
+- If you downloaded only the skill file, run `curl -fsSL https://raw.githubusercontent.com/JardiniTsai/spider-web/main/skills/spider-web/SKILL.md -o <your-skill-path>/SKILL.md`.
+
 ## What it does
 
 spider-web expands an idea into a network of materially different possibilities before the user chooses a direction. It starts only when the user explicitly asks to explore with spider-web, for example `$spider-web`. Reading, comparing, or editing the skill does not invoke exploration.

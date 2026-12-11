@@ -2,6 +2,13 @@
 
 [English](README.md) | [正體中文](README.zh-TW.md)
 
+## 版本與更新
+
+目前版本為 `1.1.0`。開始新任務前，spider-web 會以唯讀、非阻塞的方式檢查上游版本。若有新版，會先詢問使用者是否更新。若離線或沒有讀取上游版本的權限，會直接略過檢查，不另行提示。
+
+- 若已複製 repo，請在該 repo 內執行 `git pull`。
+- 若只下載技能檔案，請執行 `curl -fsSL https://raw.githubusercontent.com/JardiniTsai/spider-web/main/skills/spider-web/SKILL.md -o <你的skill路徑>/SKILL.md`。
+
 ## 用途
 
 spider-web 在使用者選定方向前，將點子展開為實質不同的可能性網絡。只在使用者明確要求以 spider-web 探索時啟動，例如 `$spider-web`。閱讀、比較或修改技能不等於要求展開探索。
