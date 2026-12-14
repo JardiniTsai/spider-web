@@ -15,6 +15,8 @@ spider-web expands an idea into a network of materially different possibilities 
 
 The [current main entry](skills/spider-web/SKILL.md) is written in **Traditional Chinese**. The [Traditional Chinese compatibility entry](skills/spider-web-zh/SKILL.md) has exactly the same content and preserves the existing installation path. Install exactly one: both have the name `spider-web`. This English README does not imply an English skill translation.
 
+The [lihi marketing variant](skills/spider-web-lihi-marketing/SKILL.md) in `skills/spider-web-lihi-marketing/` adapts the spider-web method for marketing planning and has its own name, `lihi-marketing-strategist`, and its own `VERSION`.
+
 ## Exploration
 
 Start by aligning on the original request, desired outcome, required deliverables, and real constraints. Investigate checkable facts; ask only for user decisions that cannot be obtained from existing context, one question at a time with a recommended answer. Keep unverified assumptions separate from hard requirements.

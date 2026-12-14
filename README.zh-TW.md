@@ -15,6 +15,10 @@ spider-web 在使用者選定方向前，將點子展開為實質不同的可能
 
 [現行主入口](skills/spider-web/SKILL.md)的內容是**繁體中文**。[繁中相容入口](skills/spider-web-zh/SKILL.md)與主入口內容逐位元一致，保留既有安裝路徑。兩者技能名稱皆為 `spider-web`，只能擇一安裝。英文 README 不代表技能內容為英文，本 repo 未提供英文技能翻譯。
 
+## 變體
+
+[`skills/spider-web-lihi-marketing/`](skills/spider-web-lihi-marketing/SKILL.md) 是 lihi 行銷版（lihi 行銷軍師），將 spider-web 的方法改編為行銷規劃用途；技能名稱為 `lihi-marketing-strategist`，並有自己的 `VERSION`。
+
 ## 探索方式
 
 先對齊原始要求、希望改變的結果、必交成果與真正硬性限制。查得到的事實自行調查；只問現有脈絡無法取得、須由使用者決定的事項，一次一題並附推薦答案。未驗證假設與不可省略的條件分開記錄。
