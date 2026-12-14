@@ -6,6 +6,10 @@ Install exactly one entry, never both: both use the frontmatter name `spider-web
 
 The repository root contains `VERSION`, a plain-text version file. For every release, update `VERSION` and the version numbers in `skills/spider-web/SKILL.md` and `skills/spider-web-zh/SKILL.md` together so all three match.
 
+## Variant
+
+`skills/spider-web-lihi-marketing/` is the lihi marketing variant. Its frontmatter name is `lihi-marketing-strategist` and its invocation is `$lihi-marketing-strategist`, so it does not conflict with the two `spider-web` entries, and the rule to install exactly one of those two entries is unchanged. It keeps `allow_implicit_invocation: false` in `agents/openai.yaml` and starts only when the user explicitly requests it. The variant has its own `VERSION`; updating the variant does not require changing the repository root `VERSION` or the version numbers in the two `spider-web` entries. Its content is fetched and cached by the lihi MCP server, and the user's AI does not read GitHub directly.
+
 ## Invocation and current behavior
 
 Invoke only when the user explicitly requests exploration with spider-web, for example `$spider-web`. Reading, comparing, or editing it is not an exploration request. Preserve `allow_implicit_invocation: false` in both `agents/openai.yaml` files.

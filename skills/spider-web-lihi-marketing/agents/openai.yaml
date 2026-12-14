@@ -1,0 +1,8 @@
+# lihi 行銷軍師：只在用戶明確要求（提示選單或同意推薦）時啟動。
+# 內容由 lihi 伺服器抓取並快取後，透過 MCP prompts 與 get_playbook 提供，用戶的 AI 不直接讀 GitHub。
+interface:
+  display_name: "lihi 行銷軍師"
+  short_description: "發想、拷問、整理成帶 UTM 的連結清單，確認後用 lihi 批次建立"
+  default_prompt: "請用 $lihi-marketing-strategist 協助我規劃行銷活動。先發想，再逐題拷問預算、目標轉換與追蹤怎麼分，交出完整定稿讓我審閱，再整理成連結清單。建立連結前，先列出名稱與目標網址（含 UTM），等我明確說好才建。"
+policy:
+  allow_implicit_invocation: false
