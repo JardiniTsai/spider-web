@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file guides agents installing `spider-web`. The current source of truth is `skills/spider-web/SKILL.md`, written in Traditional Chinese. `skills/spider-web-zh/SKILL.md` is a byte-identical Traditional Chinese compatibility entry preserving the existing path. The English README describes the skill; it is not an English skill translation.
+This file guides agents installing `spider-web`. The sources of truth are `skills/spider-web/SKILL.md` for the English edition and `skills/spider-web-zh/SKILL.md` for the Traditional Chinese edition.
 
 Install exactly one entry, never both: both use the frontmatter name `spider-web` and invocation `$spider-web`. Copy the chosen folder into the agent's skills directory. If the loader uses the folder name, name the installed folder `spider-web`. Its root must contain `SKILL.md`.
 
@@ -14,9 +14,9 @@ The repository root contains `VERSION`, a plain-text version file. For every rel
 
 Invoke only when the user explicitly requests exploration with spider-web, for example `$spider-web`. Reading, comparing, or editing it is not an exploration request. Preserve `allow_implicit_invocation: false` in both `agents/openai.yaml` files.
 
-The core aligns outcomes and constraints, then explores Speed (速度), Altitude (高度), Depth (深度), and Range (跨域). Depth uses external evaluation and feedback (外部評判與回饋), expert tools and workflows (專家工具與流程), challenging existing beliefs (挑戰既有認知), discovering new knowledge (發現新知), and difficult goals (高難度目標), with external criteria established before the work that uses them. Follow the core's definitions and the [README](README.md); do not impose the obsolete fixed stages, node counts, per-round quotas, or table columns.
+The core aligns outcomes and constraints, then explores Speed, Altitude, Depth, and Range. Depth uses external evaluation and feedback, expert tools and workflows, challenging existing beliefs, discovering new knowledge, and difficult goals, with external criteria established before the work that uses them. Follow the core's definitions and the [README](README.md); do not impose the obsolete fixed stages, node counts, per-round quotas, or table columns.
 
-Present the complete generated network before recommendation or selection, preserving all branch identifiers and lookup paths. Missing data can still permit hypotheses awaiting validation (待驗證假說); label them and their evidence needs, never as facts. Disclose exploration limits.
+Present the complete generated network before recommendation or selection, preserving all branch identifiers and lookup paths. Missing data can still permit hypotheses awaiting validation; label them and their evidence needs, never as facts. Disclose exploration limits.
 
 After the user chooses a branch, check whether it defines an executable approach, specification, or architecture. If it is still a high-level strategy, such as a market, audience, or broad direction, ask in the same turn whether to expand that branch one more level or go straight to `grill-me`. Include a recommendation and the reason for it. If the user chooses to expand, keep the chosen direction and hard constraints fixed and present the next level for selection.
 
