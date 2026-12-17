@@ -2,6 +2,30 @@
 
 [English](README.md) | [Traditional Chinese](README.zh-TW.md)
 
+## Before / After
+
+![Same question, two answers: a standard AI prompt lists five onboarding tips that share one assumption, while spider-web expands it into a network of four materially different branches](assets/before-after.png)
+
+**Prompt:** "Free-trial users sign up for our SaaS and vanish before Day 2. How do we fix onboarding?"
+
+A standard prompt tends to return five versions of one idea: explain the product better. `$spider-web` treats "fix onboarding" as one route, climbs the goal ladder to the outcome behind it, and expands across Speed, Altitude, Depth, and Range before anyone chooses a direction.
+
+<details>
+<summary>Read the full case study</summary>
+
+**Before: standard AI prompt.** Add a tooltip tour, send a Day-1 email, shorten the signup form, add a checklist, offer a welcome video. All five assume users leave because onboarding did not explain the product well enough. None of them checks that assumption.
+
+**After: `$spider-web`.** Start by aligning on the outcome: trial users reach real value and stay. Then:
+
+- **A1 · Altitude, prevention.** Question who signs up. The leak may start before onboarding, with low-intent signups. Compare activation by acquisition source.
+- **D1 · Depth, challenge existing beliefs.** Find out why they left. Replay Day-1 sessions and split users into "never reached value", "blocked", and "wrong fit" before fixing anything.
+- **S1 · Speed, time to value.** Skip the empty state. Pre-load a sample workspace or import the user's data, so the first screen already shows a result.
+- **R1 · Range, service design.** Do the first job for them. Like a concierge, ask for their goal at signup and hand back a finished first output within hours. *Hypothesis, awaiting validation.*
+
+Every branch is kept and labeled with its evidence state. You choose a direction, then `grill-me` narrows it down. This is an illustrative example, not a recorded session.
+
+</details>
+
 ## Version
 
 The current version is `1.1.1`. Before starting a new task, spider-web checks the upstream version in read-only, non-blocking mode. If a newer version is available, it asks you before updating. If offline or missing permission to fetch the version, it silently skips the check.
