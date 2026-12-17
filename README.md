@@ -4,7 +4,7 @@
 
 ## Version
 
-The current version is `1.1.0`. Before starting a new task, spider-web checks the upstream version in read-only, non-blocking mode. If a newer version is available, it asks you before updating. If offline or missing permission to fetch the version, it silently skips the check.
+The current version is `1.1.1`. Before starting a new task, spider-web checks the upstream version in read-only, non-blocking mode. If a newer version is available, it asks you before updating. If offline or missing permission to fetch the version, it silently skips the check.
 
 - If you cloned the repository, run `git pull` from the clone.
 - If you downloaded only the skill file, run `curl -fsSL https://raw.githubusercontent.com/JardiniTsai/spider-web/main/skills/spider-web/SKILL.md -o <your-skill-path>/SKILL.md`.
@@ -13,7 +13,7 @@ The current version is `1.1.0`. Before starting a new task, spider-web checks th
 
 spider-web expands an idea into a network of materially different possibilities before the user chooses a direction. It starts only when the user explicitly asks to explore with spider-web, for example `$spider-web`. Reading, comparing, or editing the skill does not invoke exploration.
 
-The [current main entry](skills/spider-web/SKILL.md) is written in **Traditional Chinese**. The [Traditional Chinese compatibility entry](skills/spider-web-zh/SKILL.md) has exactly the same content and preserves the existing installation path. Install exactly one: both have the name `spider-web`. This English README does not imply an English skill translation.
+The [English edition](skills/spider-web/SKILL.md) defaults to English and the [Traditional Chinese edition](skills/spider-web-zh/SKILL.md) defaults to Traditional Chinese. Both reply in the language you write in. Install exactly one edition, never both. They share the frontmatter name `spider-web` and invocation `$spider-web`.
 
 The [lihi marketing variant](skills/spider-web-lihi-marketing/SKILL.md) in `skills/spider-web-lihi-marketing/` adapts the spider-web method for marketing planning and has its own name, `lihi-marketing-strategist`, and its own `VERSION`.
 
@@ -62,7 +62,7 @@ Once grilling is complete, give the user a complete final draft of the plan, pro
 
 ## Install and invoke
 
-Follow [AGENTS.md](AGENTS.md). Copy either `skills/spider-web/` (main) or `skills/spider-web-zh/` (identical compatibility entry) into your agent's skills directory, never both. If the loader uses directory names, name the installed directory `spider-web`; `SKILL.md` must be at its root. Skills directory locations depend on the agent environment.
+Follow [AGENTS.md](AGENTS.md). Copy either `skills/spider-web/` (English) or `skills/spider-web-zh/` (Traditional Chinese) into your agent's skills directory, never both. If the loader uses directory names, name the installed directory `spider-web`; `SKILL.md` must be at its root. Skills directory locations depend on the agent environment.
 
 Install the companion skills `grill-me` and `grilling` in the same environment for the intended handoff. They are not bundled here. The existing upstream reference is [Matt Pocock's skills repository](https://github.com/mattpocock/skills), with [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) and [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling). Preserve their original content and leave already installed companions in place.
 

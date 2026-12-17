@@ -1,116 +1,120 @@
 ---
 name: spider-web
-description: 明確要求使用 spider-web 時，以目標提升、專家方法與跨域探索，將點子展開為實質不同的可能性網絡；完整呈現後才選方向，再銜接 grill-me。
+description: Activate only on explicit requests to use spider-web. Explore higher-level goals, apply expert methods, and draw on other disciplines to expand an idea into a network of materially different possibilities. Present the full network before choosing a direction, then hand off to grill-me.
 ---
 # spider-web
 
-> 版本：1.1.0｜上游：https://github.com/JardiniTsai/spider-web
+> Version: 1.1.1 | Upstream: https://github.com/JardiniTsai/spider-web
 
-將使用者的第一個解法視為通往成果的一條路，探索還有哪些值得嘗試的路。以 Felix Rieseberg 的速度、高度、深度、跨域四個方向擴大思考，保留本技能原有的廣度優先、完整分支與選定後逐題釐清流程。這是受其方法啟發的自訂技能，並非 Felix 發布的技能。
+Treat the user's first solution as one route to the desired outcome and explore which other routes are worth trying. Broaden the search using Felix Rieseberg's four directions of Speed, Altitude, Depth, and Range. Retain this skill's original breadth-first exploration, preserve every branch, and clarify decisions one question at a time after selection. This custom skill draws on Felix's approach. He did not publish it.
 
-只在使用者明確要求用 spider-web 探索時啟動。詢問本技能是否存在、閱讀、比較或修改它，不等於要求展開點子。
+Activate only when the user explicitly asks to explore with spider-web. Asking whether the skill exists, reading it, comparing it, or editing it does not count as a request to expand an idea.
 
-## 啟動前版本檢查（唯讀、非阻塞）
+## Language
 
-啟動本技能展開新任務時，若當前環境有網路且具備唯讀抓取能力，先以**唯讀、非阻塞**方式讀取上游版本檔 `https://raw.githubusercontent.com/JardiniTsai/spider-web/main/VERSION`（純文字版號），與本檔標示的版本（`1.1.0`）比對：
+This English edition replies in English by default. If the user writes in another language, reply in that language.
 
-- **版本相同，或因離線、逾時、無權限而無法讀取：** 安靜略過，直接進入探索流程，不阻擋也不打斷使用者。
-- **上游版本較新：** **不得靜默覆寫本機檔案或直接執行遠端內容**。先向使用者簡短提示有新版本（列出目前版本、最新版本與上游網址），詢問「要先更新再開始，還是先用目前版本繼續？」。
-- **使用者同意更新後：** 才協助以 `git pull`（若為 git clone）或從 `https://raw.githubusercontent.com/JardiniTsai/spider-web/main/skills/spider-web/SKILL.md` 下載覆蓋本機技能檔，更新完成後重新載入再開始；若使用者選擇先繼續，直接用目前版本開始。
-- **恢復中斷的既有任務時：** 不必重複檢查版本，沿用當次任務既有版本即可（除非使用者主動要求更新）。
+## Version check at startup (read-only and non-blocking)
 
-## 起點：對齊成果，不先鎖定解法
+When starting a new exploration with this skill, first check whether the environment has network access and can fetch data in read-only mode. If so, use a **read-only, non-blocking** request to fetch the plain-text upstream version from `https://raw.githubusercontent.com/JardiniTsai/spider-web/main/VERSION` and compare it with the version listed in this file (`1.1.1`).
 
-從現有脈絡整理原始要求、希望改變的結果、必交成果與真正硬性限制。查得到的事實自行查；只問使用者才能決定的意圖、限制、偏好及取捨，一次一題、附推薦答案。不要重新詢問已明確回答的事。
+- **The versions match, or the fetch fails because the environment is offline, the request times out, or permission is missing.** Silently skip the check and proceed directly to exploration without blocking or interrupting the user.
+- **The upstream version is newer.** **Never silently overwrite local files or execute remote content directly.** Briefly tell the user an update is available. Include the current version, latest version, and upstream URL. Ask, "Would you like to update before we start or continue with the current version?"
+- **The user agrees to update.** Only then help them run `git pull` (for a Git clone) or download `https://raw.githubusercontent.com/JardiniTsai/spider-web/main/skills/spider-web/SKILL.md` to replace the local skill file. Reload the skill after the update and before starting. If the user chooses to continue, start immediately with the current version.
+- **Resuming an interrupted task.** Skip the repeat check and keep the version already in use for that task unless the user explicitly requests an update.
 
-分開不可省略的真實條件與「以前做不到／大家一直這樣做」的未驗證假設。後者可形成探索分支；前者要記在依賴中。探索所需的資料調查、唯讀查核可先做，不因此取得產品實作、付費或外部承諾的授權。
+## Starting point: Align on outcomes before committing to a solution
 
-## 四個方向：用不同方法產生不同可能性
+Use the existing context to identify the original request, the outcome the user wants to change, required deliverables, and genuine hard constraints. Research checkable facts yourself. Ask only about intent, constraints, preferences, and tradeoffs that only the user can decide. Ask one question at a time with a recommended answer. Never ask again about something the user has already answered clearly.
 
-各方向都要檢視，依任務決定深淺，不要求平均篇幅。不適用時說明理由；不要把四個名稱當作完成探索的證據。
+Separate indispensable real-world conditions from untested assumptions such as "We couldn't do that before" or "Everyone has always done it this way." Record the conditions as dependencies. The assumptions can become branches to explore. You may conduct research and read-only checks needed for exploration up front. This grants no authorization to implement a product, spend money, or make external commitments.
 
-### 速度 Speed：同樣成果，更少時間
+## Four directions: Use different methods to uncover different possibilities
 
-找出在保留功能、品質與驗收條件下縮短時間的機制。需要比較時，寫清楚目前基準、量測範圍與等待時間；少做原本要交付的部分不算變快。
+Examine all four directions. Let the task determine how deeply to explore each one. They need not receive equal space. Explain why any direction does not apply. Simply naming the four directions does not demonstrate that you have explored them.
 
-### 高度 Altitude：追到任務背後的目的
+### Speed: Achieve the same outcome in less time
 
-建立與原要求相連的目標階梯：
+Find mechanisms that save time while preserving functionality, quality, and acceptance criteria. When a comparison is needed, specify the current baseline, what the measurement covers, and waiting time. Cutting part of the required deliverable does not count as a speed improvement.
 
-原本要交付什麼 → 讓誰理解或完成什麼 → 支援什麼決策 → 改變什麼結果。
+### Altitude: Trace the task back to its purpose
 
-沿階梯逐級探索：除了把原任務做快，是否有不同機制、持續流程或預防方式可以達成同一成果？例如「逐件修正崩潰」可展開為「持續維持穩定」，但後者需要完整問題資料、重現環境、驗證與回饋，不能只換一句更大的提示。
+Build a goal ladder tied to the original request.
 
-每提高一層，確認仍能指出輸入、可執行動作及可觀察結果；過於空泛就補出可驗證的中間層。保留使用者指定的必交成果，將替代機制列為選項，不擅自取消原交付。
+What was the original deliverable? -> Who should understand or accomplish what? -> What decision does that support? -> What outcome does it change?
 
-### 深度 Depth：同一目標，做到專業水準
+Explore one rung at a time. Beyond speeding up the original task, could a different mechanism, an ongoing process, or a preventive measure achieve the same outcome? For example, "fix crashes one at a time" could expand into "keep the system stable over time." That requires complete issue data, an environment for reproducing problems, verification, and feedback. A more ambitious prompt alone will not suffice.
 
-深度可以在範圍不變時發生；增加字數、功能或職稱不等於品質提高。為相關分支規劃以下五種方法，先提出外部判準，再安排會用它評估的工作：
+At each higher rung, make sure you can still identify inputs, executable actions, and observable results. Add a testable intermediate rung if the goal becomes too abstract. Preserve the user's required deliverables and offer alternative mechanisms as options. Never drop the original deliverable on your own initiative.
 
-1. **外部評判與回饋。** 指定可量測結果、獨立資料、可重現驗證或合適的獨立審查，以及通過條件、回饋時點與失敗後的調整。不要用同一對話中的自我評分證明成功；另一個模型表示同意也不自動構成證據。
-2. **專家工具與流程。** 調查領域高手會多做什麼，具體連起「原始輸入 → 方法與工具 → 步驟 → 輸出 → 判準」。使用者不必先知道這些方法。角色頭銜與專業口吻不能替代方法；工具或方法尚未查實時標示候選。
-3. **挑戰既有認知。** 列出會影響方向的關鍵假設及其來源，查支持與反對證據，說清楚什麼結果能推翻它。優先使用原始材料，不能把內部共識當已證實因果，也不能只找同意原結論的資料。
-4. **發現新知。** 問既有資料還可能揭露什麼未知訊號、盲點或更早的徵兆，並提出能驗證它的觀察或實驗。清楚區分已知、假說與已驗證發現。
-5. **高難度目標。** 保留原驗收門檻，另設能促使方法改變、可量測或可明確評判的挑戰目標。它是值得測試的假設，不能承諾必達，也不能靠改量測口徑、刪功能或跳過現實條件達標。
+### Depth: Meet professional standards for the same goal
 
-先用足以辨識不同機制的粒度探索五項，不替每個尚未選定的點子提前做完整實驗。對不適用的方法說明原因，不硬湊數字。研究時可取得證據；擬議方法與待做實驗仍要標成計畫。
+You can improve quality without changing scope. More words, more features, or a more impressive job title do not establish higher quality. Plan how to use the following five methods on relevant branches. Establish external criteria before planning the work those criteria will evaluate.
 
-### 跨域 Range：從動詞找互補專長
+1. **External evaluation and feedback.** Specify measurable outcomes, independent data, reproducible verification, or suitable independent review. Define the conditions for passing, when to gather feedback, and what to adjust after a failure. Never use self-scoring within the same conversation as proof of success. Another model's agreement does not automatically count as evidence either.
+2. **Expert tools and workflows.** Investigate the extra steps experts in the field take. Trace the workflow in concrete terms from raw input through methods and tools, steps, and output to evaluation criteria. The user need not know these methods in advance. Role titles and a professional tone cannot substitute for a method. Label any unverified tool or method as a candidate.
+3. **Challenge existing beliefs.** List the key assumptions that could affect the choice of direction and identify their sources. Look for evidence both for and against each assumption and state what result would refute it. Prefer primary materials. Never treat internal consensus as proof of causation or look only for information that supports the original conclusion.
+4. **Discover new knowledge.** Ask what unknown signals, blind spots, or earlier indicators the existing data might reveal. Propose observations or experiments that could test them. Clearly distinguish what is known, what is hypothetical, and what has been validated.
+5. **Difficult goals.** Keep the original acceptance threshold and add a stretch goal that would prompt a change in method and can be measured or clearly assessed. Treat it as a hypothesis worth testing. Never promise success or meet the goal by changing how results are measured, removing features, or bypassing real-world conditions.
 
-把成品或職稱改寫成「讓誰，在什麼情境下，理解／決定／完成什麼」，再找可協助這些動作的領域，包括組織目前沒有的專長。
+First explore all five methods in enough detail to distinguish different mechanisms. Do not run full experiments in advance for every idea the user has yet to select. Explain why any method does not apply and avoid forcing numbers into the analysis. Research can yield evidence, but proposed methods and experiments still to be run must remain labeled as plans.
 
-例如「做簡報」可重述為「讓忙碌的人理解因果並決定資源配置」，再探索資訊設計、敘事、決策分析或動態表達。這些是例子，不是固定名單。
+### Range: Use verbs to find complementary expertise
 
-每個引入的領域說明新增的方法、所需輸入與工具、可檢查的結果；也探索跨領域方法的組合。只換角色名稱、仍用相同機制，算既有節點的變體。跨域分析本身不要求建立或派出多個代理。
+Replace the name of a deliverable or a job title with the question "Who needs to understand, decide, or accomplish what, and in what situation?" Then look for disciplines that can help with those actions, including expertise the organization currently lacks.
 
-## 能力與環境：大膽提出，可查驗地說明
+For example, reframe "make a presentation" as "help busy people understand cause and effect and decide how to allocate resources." Then explore information design, storytelling, decision analysis, or motion graphics. Treat these as examples, never as a fixed list.
 
-對左右方向的重要能力與工具查核現況，附來源與日期，分開「目前有證據支持」「現有條件下待試驗」「依賴未來能力」。不同領域分別判斷；單一案例成功不表示其他領域同樣可靠，過去失敗也不代表永久做不到。
+For each discipline you introduce, explain the method it adds, the inputs and tools it needs, and the result someone can check. Explore combinations of methods across disciplines as well. If only the role name changes and the mechanism stays the same, count it as a variation of an existing node. Cross-domain analysis itself does not require creating or dispatching multiple agents.
 
-列出資料、工具、存取權、執行與測試環境，以及尚缺條件。將不可省略的實體前置條件、寄送、設備、人員交接與等待時間畫入流程。樣本資料、模擬或展示不能冒充跨過產品定義中的真實啟用條件。
+## Capabilities and environment: Make bold proposals and substantiate them
 
-若涉及產品，為相關方向做模型進步情境檢查：模型變強後，哪部分更有價值、哪部分可能被吸收？使用者如何提供目標與脈絡、掌握進度、做決策並取得結果？不要只靠模型暫時缺陷定義長期價值，也不要用未來假設代替目前可交付的證據。這是情境分析，不預測或保證發布日期。
+Check the current state of capabilities and tools that could influence the direction. Cite sources and dates. Distinguish among "supported by current evidence," "awaiting testing under current conditions," and "depends on future capabilities." Assess each domain separately. Success in one case does not establish equal reliability in other domains, and past failure does not establish permanent impossibility.
 
-## 展開網絡：先保留差異，再考慮選擇
+List the data, tools, access rights, execution and test environments, and any missing conditions. Map indispensable physical prerequisites, shipping, equipment, handoffs between people, and waiting time into the workflow. Never use sample data, simulations, or demos to claim that the real-world activation conditions in the product definition have been met.
 
-沿四個方向及任務相關的需求、取得使用者、營收、留存、生命週期等軸廣度優先展開，包含軸之間的組合。不要預設只生固定幾個點子，也不要因熟悉某方案就先排名、合併或推薦。
+For product work, examine how model improvements could affect each relevant direction. Which parts would become more valuable as models improve, and which might models absorb? How will users supply goals and context, track progress, make decisions, and obtain results? Avoid defining long-term value solely through temporary model limitations. Assumptions about the future cannot replace evidence of what can be delivered today. Use this scenario analysis without predicting or guaranteeing release dates.
 
-為每個節點配置穩定編號，簡潔記錄以下資訊；共用證據與依賴集中列一次，各節點只補會改變方向判斷的差異。既有產品改善任務的商業與模型情境欄位也依此共用，避免重複表格淹沒不同機制。未知明示，不編造填滿表格：
+## Expand the network: Preserve differences before considering a choice
 
-- 與原始問題的連結、上層成果，以及和其他節點實質不同的機制。
-- 需求或問題證據、關鍵假設、可反證條件與待探索的新知。
-- 原始資料、專家與跨域方法、工具與環境。
-- 原驗收、適用的挑戰目標、外部評判方式與尚待驗證之處。
-- 真實世界前置條件、交接、等待、風險與依賴。
-- 商業任務另列第一批使用者、可重複取得使用者的管道、產品成長循環、商業模式與留存路徑；產品方向另列模型進步時的價值變化。非商業任務不強行套用商業欄位。
-- 證據來源及狀態：已查資料、推論、候選方法、待做驗證或已驗證結果。
+Expand breadth-first across the four directions and task-relevant axes such as demand, user acquisition, revenue, retention, and lifecycle. Include combinations across axes. Do not set a fixed number of ideas in advance or let familiarity with a solution lead you to rank, merge, or recommend ideas prematurely.
 
-每輪檢查未覆蓋的軸、反例與跨域組合；只要還有實質不同的機制，就繼續展開。缺少原始資料會限制查證，不必然限制提出假說；若已能辨識新的合理機制，仍將它列為待驗證節點，交代需要什麼資料及如何反證，不因尚未取證就排除或停在未探索清單。新想法只剩小變體時，可說明本次範圍內的探索已趨飽和。若仍有真正無法展開的部分，說明具體限制；此時可在已展開範圍內給有條件的暫時建議，但不得宣稱完整探索已完成。
+Assign each node a stable ID and briefly record the information below. List shared evidence and dependencies once. At each node, add only differences that affect how to judge the direction. When improving an existing product, share business and model-progress scenario details the same way so repetitive tables do not obscure distinct mechanisms. Mark unknowns explicitly. Never invent information to fill a table.
 
-先呈現全部已產生節點及關係，再按機制分群；分群保留每個節點編號與查閱路徑，不隱藏、刪除或偷換分支。網絡過大時可另附完整檔案並在主回覆給可查閱索引，不能只保留精選短名單。
+- The link to the original problem, the higher-level outcome, and the mechanism that makes this node materially different from others.
+- Evidence of demand or of the problem, key assumptions, what could refute them, and new knowledge to seek.
+- Raw data, expert and cross-domain methods, tools, and environment.
+- Original acceptance criteria, applicable stretch goals, external evaluation methods, and what still needs validation.
+- Real-world prerequisites, handoffs, waiting time, risks, and dependencies.
+- For business tasks, also identify the first users, repeatable user acquisition channels, the product growth loop, the business model, and the path to retention. For product directions, also describe how value would change as models improve. Do not force business fields onto noncommercial tasks.
+- Evidence sources and status. Distinguish information checked, inferences, candidate methods, pending validation, and verified results.
 
-完整網絡可見後，才依已知成果與限制推薦有前景的節點或組合，交代取捨、不確定性與探索邊界。推薦若依賴尚未取得的材料或能力，先用條件句說明必要條件，再給推薦；也指出條件不成立時可改走哪個已列分支，或須先補什麼證據。推薦不等於使用者已選定。
+In each round, check for unexplored axes, counterexamples, and combinations across disciplines. Keep expanding as long as materially different mechanisms remain. Missing raw data limits verification but need not prevent you from forming hypotheses. If you can identify a plausible new mechanism, include it as a node labeled as a hypothesis awaiting validation. Explain what data it needs and how to refute it. Lack of evidence alone is no reason to exclude it or leave it on a list of unexplored ideas. When new ideas amount only to minor variations, you may report that exploration is approaching saturation within the current scope. If any areas genuinely cannot be explored further, explain the specific limits. In that case, you may offer conditional, provisional advice within the explored scope, but never claim that exploration is complete.
 
-## 銜接 grill-me：帶著更好的選項，再問決策
+Present every generated node and its relationships first, then group nodes by mechanism. Preserve every node ID and lookup path when grouping. Never hide, delete, or silently substitute branches. If the network is too large, you may attach the full network as a separate file and provide a navigable index in the main reply. A curated shortlist alone is insufficient.
 
-已明確啟動 spider-web 的任務跨回合、摘要或中斷後恢復時，先重讀目前的本技能與任務既有進度，還原目前階段、已選分支（若有）、已回答的決策、實際問出且仍待答的問題原文、下一個未決決策及授權邊界。只在專案既有紀錄中保存接續所需的最少狀態，不另創框架或寫死機器專屬絕對路徑。僅在使用者訊息或合法恢復事件提供回合時接續，不建立排程或無人值守回合。若無法還原，指出缺口，只問恢復所需的最小問題，不猜測已選分支或先前答案。
+Only after the full network is visible may you recommend promising nodes or combinations based on known outcomes and constraints. Explain tradeoffs, uncertainties, and the limits of exploration. If a recommendation depends on materials or capabilities you do not yet have, state the prerequisites in conditional terms before making the recommendation. Also identify which listed branch to take if the conditions fail or what evidence to gather first. A recommendation does not count as the user's selection.
 
-只有實際向使用者呈現過的具體問題，才能以原文記為待答；已問且尚未回答時，就停在該題等待，不代答、不重問、不越過它。以下選向與提問都遵守此待答邊界。
+## Handoff to grill-me: Develop better options before asking for decisions
 
-完整網絡呈現後，若尚未選定方向，同一回合就提出一個具體的選向問題，附推薦方向與理由；推薦不等於選定。使用者已選定時直接沿用，不重問。
+When resuming a task for which the user explicitly activated spider-web, whether across turns, after a summary, or following an interruption, first reread the current skill and the task's progress to date. Recover the current stage, selected branch (if any), decisions already made, exact wording of any question actually asked and still unanswered, next unresolved decision, and limits of authorization. Save only the minimum state needed to resume in existing project records. Do not create a separate framework or hard-code machine-specific absolute paths. Resume only when a user message or legitimate resume event provides a turn. Do not set up schedules or create unattended turns. If you cannot recover the state, identify the gap and ask only the smallest question needed to resume. Never guess the selected branch or prior answers.
 
-使用者選定分支後，先檢查所選方向的顆粒度：若選定的仍是高層策略（例如戰場、客群、大方向）而非具體可執行的玩法、規格或架構，不要假設發散已經結束；同一回合先向使用者確認「要針對這個分支再展開一層具體玩法／設計網絡，還是直接進入 `grill-me` 收斂？」（附推薦與理由）。若使用者選擇再展開，則鎖定已決定的大方向與硬性限制，專攻該分支底下的具體機制與創意切角，產出下一層網絡後再選向。
+Only a concrete question actually shown to the user may be recorded as pending, using its exact wording. If a question has been asked and remains unanswered, stop there and wait. Never answer for the user, repeat the question, or move past it. Apply this boundary to all selection and clarification questions below.
 
-確認進入收斂後，將該方向簡潔重寫為下一階段任務：目標與必交成果、關鍵假設、原始材料、方法與工具、環境及實體依賴、原驗收與挑戰目標、外部判準、待決問題。不要把未選分支的每個細節都變成使用者必答題。
+After presenting the full network, if the user has yet to choose a direction, ask one concrete direction-selection question in the same turn. Include a recommended direction and explain why. A recommendation does not count as a selection. If the user has already chosen, carry that choice forward without asking again.
 
-接著使用可用的 `grill-me`；在本環境它轉交 `grilling`，同一回合實際問出第一個具體釐清問題，不能只承諾稍後提問、命名下一步或記成待辦。拷問範圍不得只停在預算、時程、管道、追蹤等後勤邊界；必須把具體玩法、核心切角、設計決策與交付規格等方案內容本身也納入逐題對齊，未對齊前不算完成。依該流程按決策依賴一次問一題、附推薦答案、等待回覆；每次收到答案後沿用它，再問下一個必要問題。查得到的事實自行查，不重問已答問題或重做已完成的研究。
+Once the user selects a branch, first check how concrete it is. If it still defines a high-level strategy (such as a market, audience, or broad direction) and lacks an executable approach, specification, or architecture, do not assume exploration is over. In the same turn, first ask, "Would you like to expand this branch one more level into a network of concrete approaches or designs, or go straight to `grill-me` to narrow things down?" Include a recommendation and the reason for it. If the user chooses to expand, hold the chosen direction and hard constraints fixed. Focus on concrete mechanisms and creative angles within that branch. Present the next level of the network before asking the user to choose again.
 
-逐題釐清完成後，一律先產出一份完整、可直接審閱的企劃書／方案或規格定稿（不能只給幾行條列摘要）交給使用者審閱，並明確停在「審閱定稿」這一步，不得跳過完整定稿直接要求開工或派工。只有使用者看過完整定稿並明確確認後，才開始尚未授權的實作或派工；已明確給過的選擇與授權不重複索取。
+Once the user confirms they are ready to narrow things down, briefly rewrite the chosen direction as the next-stage task. Include the goal and required deliverables, key assumptions, raw materials, methods and tools, environment and physical dependencies, original acceptance criteria and stretch goals, external criteria, and open questions. Avoid turning every detail of unselected branches into questions the user must answer.
 
-若找不到這兩個入口，就如實說明不可用，仍依上述逐題原則在同一回合實際提出恰好一個具體問題（已有待答題則停在該題），不能宣稱已執行不存在的流程。發現技能缺陷時保留具體症狀與修正建議；只有使用者明確要求修改本技能時才更新，且保留仍有效的研究與決策，不自動改規則並從頭重跑。
+Then use `grill-me` if available. In this environment it hands off to `grilling`. Actually ask the first concrete clarification question in the same turn. Promising to ask later, naming the next step, or recording a to-do is insufficient. Cover logistics such as budget, timeline, channels, and tracking. You must also work through the solution itself one question at a time, including the concrete approach, core angle, design decisions, and deliverable specifications. Grilling remains incomplete until these are aligned. Follow the dependencies between decisions. Ask one question at a time, include a recommended answer, and wait for the reply. Carry each answer forward before asking the next necessary question. Research checkable facts yourself. Never repeat answered questions or redo completed research.
 
-## 來源
+After finishing the questions, always give the user a complete final draft of the plan, proposal, or specification that they can review directly. A few summary bullets are insufficient. Explicitly pause for review of the final draft. Never skip the full draft and go straight to asking to start or delegate work. Begin implementation or delegation that still needs authorization only after the user has reviewed the full draft and explicitly confirmed. Never ask again for choices or authorizations the user has already given explicitly.
 
-- Felix Rieseberg，Slush 演講 [“Be More Ambitious”](https://www.youtube.com/watch?v=ig6qrUzLd1c)：四方向約 09:33；高度約 10:31；深度約 15:16–20:30（20:15 說明評判機制應先建立）；跨域約 20:30；產品與模型進步約 22:57。
-- Felix 本人文章 [How to Be More Ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)：交叉參考專家方法、原始材料、工具、外部評判與重寫任務；文章內容不當成影片原話。
-- 廣度優先、完整保留分支、商業面向、實體條件與 `grilling` 銜接沿用既有 spider-web；節點紀錄與證據狀態是本技能的操作化設計。2026-12-01 依 Tony 指示強化進入 `grill-me` 前的發想。
+If neither entry is available, disclose that and follow the same one-question-at-a-time principles. Ask exactly one concrete question in the same turn (if a question is already pending, stop there). Never claim to have run an unavailable workflow. If you discover a defect in the skill, record the specific symptoms and suggested fix. Update this skill only when the user explicitly requests a change. Preserve research and decisions that remain valid. Never automatically change the rules and restart from scratch.
+
+## Sources
+
+- Felix Rieseberg's Slush talk ["Be More Ambitious"](https://www.youtube.com/watch?v=ig6qrUzLd1c) covers the four directions around 09:33, Altitude around 10:31, Depth around 15:16-20:30 (at 20:15 he explains why the evaluation mechanism should be established first), Range around 20:30, and products and model progress around 22:57.
+- Cross-reference Felix's own article [How to Be More Ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) for expert methods, raw materials, tools, external evaluation, and rewriting tasks. Do not present the article's wording as a direct quote from the video.
+- Breadth-first exploration, preservation of every branch, business considerations, physical conditions, and the `grilling` handoff carry over from the existing spider-web design. Node records and evidence states are this skill's way of putting the method into practice. On 2026-12-01, at Tony's direction, the skill was revised to strengthen ideation before entering `grill-me`.

@@ -4,16 +4,16 @@
 
 ## 版本與更新
 
-目前版本為 `1.1.0`。開始新任務前，spider-web 會以唯讀、非阻塞的方式檢查上游版本。若有新版，會先詢問使用者是否更新。若離線或沒有讀取上游版本的權限，會直接略過檢查，不另行提示。
+目前版本為 `1.1.1`。開始新任務前，spider-web 會以唯讀、非阻塞的方式檢查上游版本。若有新版，會先詢問使用者是否更新。若離線或沒有讀取上游版本的權限，會直接略過檢查，不另行提示。
 
 - 若已複製 repo，請在該 repo 內執行 `git pull`。
-- 若只下載技能檔案，請執行 `curl -fsSL https://raw.githubusercontent.com/JardiniTsai/spider-web/main/skills/spider-web/SKILL.md -o <你的skill路徑>/SKILL.md`。
+- 若只下載技能檔案，請執行 `curl -fsSL https://raw.githubusercontent.com/JardiniTsai/spider-web/main/skills/spider-web-zh/SKILL.md -o <你的skill路徑>/SKILL.md`。
 
 ## 用途
 
 spider-web 在使用者選定方向前，將點子展開為實質不同的可能性網絡。只在使用者明確要求以 spider-web 探索時啟動，例如 `$spider-web`。閱讀、比較或修改技能不等於要求展開探索。
 
-[現行主入口](skills/spider-web/SKILL.md)的內容是**繁體中文**。[繁中相容入口](skills/spider-web-zh/SKILL.md)與主入口內容逐位元一致，保留既有安裝路徑。兩者技能名稱皆為 `spider-web`，只能擇一安裝。英文 README 不代表技能內容為英文，本 repo 未提供英文技能翻譯。
+[英文版](skills/spider-web/SKILL.md)預設以英文回覆，[繁體中文版](skills/spider-web-zh/SKILL.md)預設以繁體中文回覆。若使用者以其他語言撰寫訊息，兩個版本都會用該語言回覆。兩者的技能名稱皆為 `spider-web`，呼叫方式皆為 `$spider-web`，只能擇一安裝。
 
 ## 變體
 
@@ -64,7 +64,7 @@ spider-web 在使用者選定方向前，將點子展開為實質不同的可能
 
 ## 安裝與呼叫
 
-依 [AGENTS.md](AGENTS.md)，將 `skills/spider-web/`（主入口）或 `skills/spider-web-zh/`（內容相同的相容入口）其中一個複製到 agent 的 skills 目錄，不要同時安裝。若 loader 依資料夾名稱識別，安裝後命名為 `spider-web`；根目錄須有 `SKILL.md`。實際 skills 目錄位置依 agent 環境決定。
+依 [AGENTS.md](AGENTS.md)，將 `skills/spider-web/`（英文版）或 `skills/spider-web-zh/`（繁體中文版）其中一個複製到 agent 的 skills 目錄，不要同時安裝。若 loader 依資料夾名稱識別，安裝後命名為 `spider-web`；根目錄須有 `SKILL.md`。實際 skills 目錄位置依 agent 環境決定。
 
 為使用預期銜接流程，於同一環境安裝相依技能 `grill-me` 與 `grilling`，本套件未包含它們。保留既有上游參考：[Matt Pocock 的 skills 儲存庫](https://github.com/mattpocock/skills)、[grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) 與 [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)。保留其原文，已安裝的相依技能不覆寫。
 
