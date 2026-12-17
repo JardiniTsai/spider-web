@@ -1,0 +1,10 @@
+# This is the English international edition (skills/spider-web-lihi-marketing-en/SKILL.md).
+# Activate only when the user selects the prompt or accepts a recommendation to use it.
+# The lihi server fetches and caches the content and serves it through MCP prompts and get_playbook.
+# The user's AI does not read GitHub directly.
+interface:
+  display_name: "lihi Marketing Strategist (English)"
+  short_description: "Plan campaigns and create UTM links in batches after approval"
+  default_prompt: "Use $lihi-marketing-strategist to help me plan a marketing campaign. Explore ideas first, then ask me one question at a time about budget, the target conversion, and what to track separately. Give me the full draft for review, then prepare the link list. Show me the names and destination URLs with UTMs and wait for my explicit approval before creating any links."
+policy:
+  allow_implicit_invocation: false

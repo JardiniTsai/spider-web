@@ -39,7 +39,11 @@ spider-web expands an idea into a network of materially different possibilities 
 
 The [English edition](skills/spider-web/SKILL.md) defaults to English and the [Traditional Chinese edition](skills/spider-web-zh/SKILL.md) defaults to Traditional Chinese. Both reply in the language you write in. Install exactly one edition, never both. They share the frontmatter name `spider-web` and invocation `$spider-web`.
 
-The [lihi marketing variant](skills/spider-web-lihi-marketing/SKILL.md) in `skills/spider-web-lihi-marketing/` adapts the spider-web method for marketing planning and has its own name, `lihi-marketing-strategist`, and its own `VERSION`.
+The lihi marketing variant adapts spider-web for marketing planning. All three paths share the skill name `lihi-marketing-strategist` and the same version, tracked separately from spider-web in each folder's `VERSION` file.
+
+- [`skills/spider-web-lihi-marketing-en/`](skills/spider-web-lihi-marketing-en/SKILL.md) is the English international edition. **If you don’t use Chinese, install this edition.**
+- [`skills/spider-web-lihi-marketing-zh/`](skills/spider-web-lihi-marketing-zh/SKILL.md) is the Traditional Chinese (Taiwan) edition.
+- [`skills/spider-web-lihi-marketing/`](skills/spider-web-lihi-marketing/SKILL.md) is the existing Traditional Chinese (Taiwan) edition, kept unchanged for compatibility.
 
 ## Exploration
 
