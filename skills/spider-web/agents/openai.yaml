@@ -1,11 +1,10 @@
-# Traditional Chinese main entry: skills/spider-web/SKILL.md.
-# Both SKILL.md files are byte-identical; install exactly one.
-# An English README does not mean an English skill.
-# Depth: 外部評判與回饋、專家工具與流程、挑戰既有認知、發現新知、高難度目標。
-# Definitions and handoff fallback: see SKILL.md; installation: ../../../AGENTS.md.
+# This is the English edition (skills/spider-web/SKILL.md).
+# The Traditional Chinese edition is in skills/spider-web-zh/.
+# Both editions use the name spider-web, so install exactly one.
+# See SKILL.md for definitions and the handoff fallback, and ../../../AGENTS.md for installation.
 interface:
-  display_name: "spider-web（繁體中文主入口）"
-  short_description: "以速度、高度、深度、跨域展開完整網絡，選定後銜接 grilling"
-  default_prompt: "請用 $spider-web 依四個方向與五種深度方法探索，呈現完整網絡、保留分支並標示待驗證假說。使用者選定分支後，先檢查其顆粒度。若仍是高層策略，尚未形成可執行的具體做法、規格或架構，就在同一回合附推薦與理由，詢問要將該分支再展開一層，還是直接進入 grill-me / grilling。逐題對齊後勤與方案內容。完成後先交完整定稿並停下供審閱，待使用者看過並明確確認後，才開始尚未授權的實作或派工。外部或不可逆動作仍需已有或另行取得的授權。"
+  display_name: "spider-web (English)"
+  short_description: "Build a complete network using Speed, Altitude, Depth, and Range, then hand off to grilling after branch selection."
+  default_prompt: "Use $spider-web to explore the four directions and apply the five Depth methods. Present the complete network, preserve every branch, and label hypotheses awaiting validation. Once the user selects a branch, check its granularity. If it is still a high-level strategy without an executable approach, specification, or architecture, ask in the same turn whether to expand that branch one more level or go straight to grill-me / grilling. Include your recommendation and explain why. Align on logistics and the details of the solution one question at a time. When finished, deliver the complete final draft and pause for review. Start any implementation or delegation that still needs authorization only after the user has reviewed the draft and explicitly confirmed it. External or irreversible actions still require prior or separately obtained authorization."
 policy:
   allow_implicit_invocation: false

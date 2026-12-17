@@ -1,10 +1,10 @@
-# Traditional Chinese compatibility entry: skills/spider-web-zh/SKILL.md.
-# Both SKILL.md files are byte-identical; install exactly one.
-# An English README does not mean an English skill.
+# 此為繁體中文版（skills/spider-web-zh/SKILL.md）。
+# 英文版位於 skills/spider-web/。
+# 兩個版本都使用 spider-web 這個名稱，請只安裝其中一個版本。
 # Depth: 外部評判與回饋、專家工具與流程、挑戰既有認知、發現新知、高難度目標。
-# Definitions and handoff fallback: see SKILL.md; installation: ../../../AGENTS.md.
+# 定義與交接備案請見 SKILL.md，安裝方式請見 ../../../AGENTS.md。
 interface:
-  display_name: "spider-web（繁體中文相容入口）"
+  display_name: "spider-web（繁體中文版）"
   short_description: "以速度、高度、深度、跨域展開完整網絡，選定後銜接 grilling"
   default_prompt: "請用 $spider-web 依四個方向與五種深度方法探索，呈現完整網絡、保留分支並標示待驗證假說。使用者選定分支後，先檢查其顆粒度。若仍是高層策略，尚未形成可執行的具體做法、規格或架構，就在同一回合附推薦與理由，詢問要將該分支再展開一層，還是直接進入 grill-me / grilling。逐題對齊後勤與方案內容。完成後先交完整定稿並停下供審閱，待使用者看過並明確確認後，才開始尚未授權的實作或派工。外部或不可逆動作仍需已有或另行取得的授權。"
 policy:
