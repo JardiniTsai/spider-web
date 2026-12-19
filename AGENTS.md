@@ -8,9 +8,11 @@ The repository root contains `VERSION`, a plain-text version file. For every rel
 
 ## Variant
 
-`skills/spider-web-lihi-marketing/` is the original Traditional Chinese (Taiwan) edition of the lihi marketing variant, kept unchanged for compatibility. Its frontmatter name is `lihi-marketing-strategist` and its invocation is `$lihi-marketing-strategist`, so it does not conflict with the two `spider-web` entries, and the rule to install exactly one of those two entries is unchanged. It keeps `allow_implicit_invocation: false` in `agents/openai.yaml` and starts only when the user explicitly requests it. The variant has its own `VERSION`; updating the variant does not require changing the repository root `VERSION` or the version numbers in the two `spider-web` entries. Its content is fetched and cached by the lihi MCP server, and the user's AI does not read GitHub directly.
+The lihi marketing variant uses `skills/spider-web-lihi-marketing/` for the English default edition and `skills/spider-web-lihi-marketing-zh/` for the Traditional Chinese (Taiwan) edition. The lihi MCP server selects the edition, fetches its content, and caches it. The user's AI does not read GitHub directly.
 
-`skills/spider-web-lihi-marketing-zh/` is the Traditional Chinese (Taiwan) edition and `skills/spider-web-lihi-marketing-en/` is the English international edition. All three paths share the name `lihi-marketing-strategist` and the same version. The lihi server selects the edition.
+Both editions share the frontmatter name `lihi-marketing-strategist` and invocation `$lihi-marketing-strategist`. This name is distinct from `spider-web`, so the rule to install exactly one `spider-web` edition still applies. Keep `allow_implicit_invocation: false` in both editions' `agents/openai.yaml` files so the variant starts only on explicit user request.
+
+Keep the same variant version in both folders' `VERSION` files. Updating the variant does not require changing the repository root `VERSION` or the version numbers in the two `spider-web` entries.
 
 ## Invocation and current behavior
 
