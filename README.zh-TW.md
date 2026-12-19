@@ -41,11 +41,12 @@ spider-web 在使用者選定方向前，將點子展開為實質不同的可能
 
 ## 變體
 
-lihi 行銷軍師將 spider-web 的方法用於行銷規劃。以下三個資料夾的技能名稱都是 `lihi-marketing-strategist`，版本號相同，各自以 `VERSION` 檔案記錄，與 spider-web 分開管理。
+lihi 行銷軍師將 spider-web 的方法用於行銷規劃。lihi 伺服器會從以下兩個版本中選擇其一。
 
+- 無後綴的 [`skills/spider-web-lihi-marketing/`](skills/spider-web-lihi-marketing/SKILL.md) 是英文預設版。
 - [`skills/spider-web-lihi-marketing-zh/`](skills/spider-web-lihi-marketing-zh/SKILL.md) 是繁體中文版（台灣）。
-- [`skills/spider-web-lihi-marketing-en/`](skills/spider-web-lihi-marketing-en/SKILL.md) 是英文國際版。若您不使用中文，請安裝此版本。
-- [`skills/spider-web-lihi-marketing/`](skills/spider-web-lihi-marketing/SKILL.md) 是原有的繁體中文版（台灣），為維持相容性而保留原樣。
+
+兩個版本的技能名稱都是 `lihi-marketing-strategist`，版本號相同，各自以資料夾內的 `VERSION` 檔案記錄，與 spider-web 分開管理。
 
 ## 探索方式
 
