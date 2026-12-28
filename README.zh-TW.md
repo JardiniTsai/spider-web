@@ -4,7 +4,7 @@
 
 ## 使用前後對比
 
-![同一個問題的兩種回答：一般 AI 提問列出五個共用同一假設的 onboarding 建議，spider-web 則將它展開為四個實質不同分支的網絡](assets/before-after.png)
+![同一個問題的兩種回答：一般 AI 提問列出五個共用同一假設的 onboarding 建議，spider-web 則將它展開為四個實質不同分支的網絡](assets/before-after.zh-TW.png)
 
 **提問：**「我們 SaaS 的免費試用用戶註冊後，第二天前就消失了。要怎麼改善 onboarding？」
 
