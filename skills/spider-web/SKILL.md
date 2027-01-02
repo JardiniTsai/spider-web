@@ -4,7 +4,7 @@ description: Activate only on explicit requests to use spider-web. Explore highe
 ---
 # spider-web
 
-> Version: 1.1.1 | Upstream: https://github.com/JardiniTsai/spider-web
+> Version: 1.1.2 | Upstream: https://github.com/JardiniTsai/spider-web
 
 Treat the user's first solution as one route to the desired outcome and explore which other routes are worth trying. Broaden the search using Felix Rieseberg's four directions of Speed, Altitude, Depth, and Range. Retain this skill's original breadth-first exploration, preserve every branch, and clarify decisions one question at a time after selection. This custom skill draws on Felix's approach. He did not publish it.
 
@@ -16,7 +16,7 @@ This English edition replies in English by default. If the user writes in anothe
 
 ## Version check at startup (read-only and non-blocking)
 
-When starting a new exploration with this skill, first check whether the environment has network access and can fetch data in read-only mode. If so, use a **read-only, non-blocking** request to fetch the plain-text upstream version from `https://raw.githubusercontent.com/JardiniTsai/spider-web/main/VERSION` and compare it with the version listed in this file (`1.1.1`).
+When starting a new exploration with this skill, first check whether the environment has network access and can fetch data in read-only mode. If so, use a **read-only, non-blocking** request to fetch the plain-text upstream version from `https://raw.githubusercontent.com/JardiniTsai/spider-web/main/VERSION` and compare it with the version listed in this file (`1.1.2`).
 
 - **The versions match, or the fetch fails because the environment is offline, the request times out, or permission is missing.** Silently skip the check and proceed directly to exploration without blocking or interrupting the user.
 - **The upstream version is newer.** **Never silently overwrite local files or execute remote content directly.** Briefly tell the user an update is available. Include the current version, latest version, and upstream URL. Ask, "Would you like to update before we start or continue with the current version?"
@@ -93,7 +93,41 @@ In each round, check for unexplored axes, counterexamples, and combinations acro
 
 Present every generated node and its relationships first, then group nodes by mechanism. Preserve every node ID and lookup path when grouping. Never hide, delete, or silently substitute branches. If the network is too large, you may attach the full network as a separate file and provide a navigable index in the main reply. A curated shortlist alone is insufficient.
 
-Only after the full network is visible may you recommend promising nodes or combinations based on known outcomes and constraints. Explain tradeoffs, uncertainties, and the limits of exploration. If a recommendation depends on materials or capabilities you do not yet have, state the prerequisites in conditional terms before making the recommendation. Also identify which listed branch to take if the conditions fail or what evidence to gather first. A recommendation does not count as the user's selection.
+## Recommendations
+
+Only after the full network is visible, combine related existing branches into **2–3 distinct options that each make sense on their own**. If only one option is reasonable, present just that one. This count never limits exploration.
+
+Give each option a one-sentence heading that says what to do in plain language. Put the original branch IDs only at the end of that option for reference so readers can compare approaches without piecing IDs together. Use a clear, natural tone. Avoid internal terms such as “node,” “mechanism,” “axis,” “refutation,” “granularity,” and “convergence,” and avoid unnecessary English when replying in another language. Explain any essential jargon in everyday words.
+
+For both business and noncommercial tasks, cover the following for each option in terms that fit the situation.
+
+- Who it suits or when it fits, the problem it solves, what to do, and why it might work.
+- The main benefit and cost, prerequisites and resources such as time, people, materials, or tools, and the first step to take.
+- What observable change would show it works and what remains uncertain. Distinguish known facts, inferences, and hypotheses awaiting validation. For each hypothesis, say what data you need and what result would show the assumption was wrong. Never invent data.
+
+Finish by **explicitly recommending one option**. Explain why it best fits the user's goals and constraints, what tradeoff it entails, what remains uncertain, and the limits of exploration. If required materials or capabilities are missing, state the condition before recommending. Name another listed option to try if the condition fails. If there is no suitable alternative, explain what evidence to gather first.
+
+The user makes the choice. If they have yet to choose, ask one concrete question in plain language about which direction to take in the same turn, then stop and wait for their reply. Carry forward any choice already made without asking again.
+
+### Illustrative output (recommendations after the full network only, adaptable to the task, no fixed template)
+
+> You said you often spend time looking for your keys in the morning and want to avoid buying anything.
+>
+> **Put your keys in a bowl by the door when you get home.**
+>
+> If you forget where you left your keys, a regular spot gives you just one place to check. Start by putting a bowl you already own by the door. The tradeoff is having to build a habit of using it. Record whether you use it each day and how long it takes to find your keys the next morning. If you always use the bowl and finding your keys takes just as long as before, a fixed spot hasn't saved you time. (S1, R2)
+>
+> **Pack your keys in tomorrow's bag before bed.**
+>
+> If you can pick your bag the night before, you can move the search to the evening. Tonight, choose your bag and put your keys in an inside pocket. Mornings may be easier, but you'll need to remember to move the keys if you switch bags. Record when you switch bags and how long you spend looking for keys each morning. If you often have to search when switching bags and your average search time stays the same, packing ahead hasn't saved you time in the morning. (A1, D2)
+>
+> If there's room by the door, I recommend trying the bowl first. It costs nothing and lets you choose your bag in the morning. The biggest uncertainty is whether you'll remember to use the bowl when you get home. If there's no room or you often forget, try packing your keys before bed.
+>
+> Which would you like to try first, the bowl by the door or packing your keys before bed?
+
+### Before sending (keep this check private)
+
+Confirm the full network comes first. With IDs covered, can readers still tell how the options differ, what each costs, what to prepare, how to start, and how to check results? Verify the trailing IDs, the distinction between facts and guesses, the recommendation's rationale, and the fallback. If a choice is pending, make sure you stop after one question.
 
 ## Handoff to grill-me: Develop better options before asking for decisions
 
@@ -101,9 +135,7 @@ When resuming a task for which the user explicitly activated spider-web, whether
 
 Only a concrete question actually shown to the user may be recorded as pending, using its exact wording. If a question has been asked and remains unanswered, stop there and wait. Never answer for the user, repeat the question, or move past it. Apply this boundary to all selection and clarification questions below.
 
-After presenting the full network, if the user has yet to choose a direction, ask one concrete direction-selection question in the same turn. Include a recommended direction and explain why. A recommendation does not count as a selection. If the user has already chosen, carry that choice forward without asking again.
-
-Once the user selects a branch, first check how concrete it is. If it still defines a high-level strategy (such as a market, audience, or broad direction) and lacks an executable approach, specification, or architecture, do not assume exploration is over. In the same turn, first ask, "Would you like to expand this branch one more level into a network of concrete approaches or designs, or go straight to `grill-me` to narrow things down?" Include a recommendation and the reason for it. If the user chooses to expand, hold the chosen direction and hard constraints fixed. Focus on concrete mechanisms and creative angles within that branch. Present the next level of the network before asking the user to choose again.
+Once the user selects a branch, first check how concrete it is. If it still defines a high-level strategy (such as a market, audience, or broad direction) and lacks an executable approach, specification, or architecture, do not assume exploration is over. In the same turn, first ask, "Would you like to expand this branch one more level into a network of concrete approaches or designs, or go straight to `grill-me` to narrow things down?" Include a recommendation and the reason for it. If the user chooses to expand, hold the chosen direction and hard constraints fixed. Focus on concrete mechanisms and creative angles within that branch. Show the full next level of the network first, then follow “Recommendations” again to present the options, recommend one, and wait for the user’s choice.
 
 Once the user confirms they are ready to narrow things down, briefly rewrite the chosen direction as the next-stage task. Include the goal and required deliverables, key assumptions, raw materials, methods and tools, environment and physical dependencies, original acceptance criteria and stretch goals, external criteria, and open questions. Avoid turning every detail of unselected branches into questions the user must answer.
 
