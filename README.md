@@ -28,7 +28,7 @@ Every branch is kept and labeled with its evidence state. You choose a direction
 
 ## Version
 
-The current version is `1.1.1`. Before starting a new task, spider-web checks the upstream version in read-only, non-blocking mode. If a newer version is available, it asks you before updating. If offline or missing permission to fetch the version, it silently skips the check.
+The current version is `1.1.2`. Before starting a new task, spider-web checks the upstream version in read-only, non-blocking mode. If a newer version is available, it asks you before updating. If offline or missing permission to fetch the version, it silently skips the check.
 
 - If you cloned the repository, run `git pull` from the clone.
 - If you downloaded only the skill file, run `curl -fsSL https://raw.githubusercontent.com/JardiniTsai/spider-web/main/skills/spider-web/SKILL.md -o <your-skill-path>/SKILL.md`.
@@ -75,7 +75,13 @@ Expand breadth-first across the four directions, task-relevant axes, and their c
 
 Missing data limits verification, but need not stop exploration: include reasonable new mechanisms as **hypotheses awaiting validation**, with the missing evidence and how to refute them. Never present hypotheses as facts. Continue while materially different mechanisms remain; explain saturation or concrete limits. Any recommendation within incomplete exploration must be conditional and must not claim completeness.
 
-Show all generated nodes and their relationships before grouping or recommending. Preserve every branch and its lookup path so the user can return to it. For a large network, provide the full artifact with a navigable index rather than only a shortlist. Recommendations follow the visible complete network, explain tradeoffs and uncertainty, and do not count as the user's selection. There are no fixed stage, node, per-round, or table-column quotas.
+Show all generated nodes and their relationships before grouping or recommending. Preserve every branch and its lookup path so the user can return to it. For a large network, provide the full artifact with a navigable index rather than only a shortlist. There are no fixed stage, node, per-round, or table-column quotas.
+
+### Recommendations in plain language
+
+After the full network, you'll see 2–3 distinct options drawn from related branches, or just one if only one makes sense. Each option opens with a sentence describing what to do. It explains when the approach fits, its benefits and costs, what you'll need, how to start, how to judge results, and what still needs testing. Original branch IDs appear only at the end of each option for reference.
+
+spider-web recommends one option based on your goals and constraints. It explains the tradeoffs, uncertainties, and what to try or verify if a prerequisite falls through. If you haven't chosen yet, it asks one question about which direction to take and waits for your answer. Exploring another level follows the same order, with the full network for that level first and plain-language recommendations afterward.
 
 ## Selection, grilling, and authorization
 
